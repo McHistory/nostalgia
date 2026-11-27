@@ -1,0 +1,15 @@
+v2
+
+constant path_type net/minecraft/world/level/pathfinder/PathTypes TYPE_TRAP
+constant path_type net/minecraft/world/level/pathfinder/PathTypes TYPE_FENCE
+constant path_type net/minecraft/world/level/pathfinder/PathTypes TYPE_LAVA
+constant path_type net/minecraft/world/level/pathfinder/PathTypes TYPE_WATER
+constant path_type net/minecraft/world/level/pathfinder/PathTypes TYPE_BLOCKED
+constant path_type net/minecraft/world/level/pathfinder/PathTypes TYPE_OPEN
+constant path_type net/minecraft/world/level/pathfinder/PathTypes TYPE_WALKABLE
+
+target_method net/minecraft/world/level/pathfinder/PathFinder isFree (Lnet/minecraft/world/entity/Entity;IIILnet/minecraft/world/level/pathfinder/Node;)I
+	return path_type
+
+target_method net/minecraft/world/level/pathfinder/PathFinder isFree (Lnet/minecraft/world/entity/Entity;IIILnet/minecraft/world/level/pathfinder/Node;ZZZ)I
+	return path_type
