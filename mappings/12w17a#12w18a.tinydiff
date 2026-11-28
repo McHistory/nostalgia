@@ -4,12 +4,12 @@ c	net/minecraft/client/Minecraft
 	f	Lnet/minecraft/unmapped/C_57778754;	f_28396371	player	
 	f	Lnet/minecraft/unmapped/C_79915627;	f_40332181	f_40332181	
 	f	I	f_36295229		f_36295229
-	f	Lnet/minecraft/unmapped/C_91543234;	f_32571834		f_32571834
+	f	Lnet/minecraft/unmapped/C_91543234;	f_32571834		currentServer
 	f	Lnet/minecraft/unmapped/C_40266271;	f_36071453		snooper
 	f	Lnet/minecraft/unmapped/C_34399650;	f_26407825		level
 	f	Lnet/minecraft/unmapped/C_97929192;	f_28396371		player
 	f	Lnet/minecraft/unmapped/C_13874281;	f_14057616		f_14057616
-	f	I	f_78126936		f_78126936
+	f	I	f_78126936		fps
 	f	Z	f_02314736		f_02314736
 	m	(Lnet/minecraft/unmapped/C_64041439;)V	m_85741928	setLevel	
 		p	1		level	
@@ -89,7 +89,7 @@ c	net/minecraft/server/MinecraftServer
 	f	Lnet/minecraft/unmapped/C_98861173;	f_36761735		f_36761735
 	f	Lnet/minecraft/unmapped/C_40266271;	f_98378181		f_98378181
 	f	Ljava/io/File;	f_09759227		f_09759227
-	f	Ljava/lang/String;	f_03953195		f_03953195
+	f	Ljava/lang/String;	f_03953195		singleplayerName
 	f	Ljava/lang/String;	f_72078420		f_72078420
 	f	Z	f_21888718		f_21888718
 	f	Z	f_52123689		f_52123689
@@ -108,14 +108,14 @@ c	net/minecraft/server/MinecraftServer
 		p	4			p_4
 	m	(I)V	m_73823348		m_73823348
 		p	1			p_1
-	m	()Ljava/lang/String;	m_40564110		m_40564110
-	m	(Ljava/lang/String;)V	m_91471830		m_91471830
+	m	()Ljava/lang/String;	m_40564110		getSingleplayerName
+	m	(Ljava/lang/String;)V	m_91471830		setSingleplayerName
 		p	1			p_1
-	m	()Z	m_96135820		m_96135820
+	m	()Z	m_96135820		isSingleplayer
 	m	(Ljava/lang/String;)V	m_15068325		m_15068325
 		p	1			p_1
-	m	(I)V	m_92698909		m_92698909
-		p	1			p_1
+	m	(I)V	m_92698909		setDifficulty
+		p	1			difficulty
 	m	()Z	m_31649936		m_31649936
 	m	(Z)V	m_57826293		m_57826293
 		p	1			p_1
@@ -712,20 +712,20 @@ c	net/minecraft/unmapped/C_68775612
 	f	Z	f_44146665		f_44146665
 	m	()Z	m_84752700		m_84752700
 c	net/minecraft/unmapped/C_70668269
-	f	Lnet/minecraft/unmapped/C_17889813;	f_83834366		f_83834366
-	f	Ljava/util/Set;	f_58474458		f_58474458
-	f	Ljava/util/TreeSet;	f_02328743		f_02328743
-	f	Z	f_29079672		f_29079672
+	f	Lnet/minecraft/unmapped/C_17889813;	f_83834366		chunkMap
+	f	Ljava/util/Set;	f_58474458		tickNextTickSet
+	f	Ljava/util/TreeSet;	f_02328743		tickNextTickList
+	f	Z	f_29079672		allPlayersSleeping
 	f	[Lnet/minecraft/unmapped/C_90287053;	f_62204853		f_62204853
 	m	()V	m_77531466		m_77531466
-	m	(Lnet/minecraft/unmapped/C_70943525;III)Lnet/minecraft/unmapped/C_28105876$C_74918097;	m_20870270		m_20870270
-		p	1			p_1
-		p	2			p_2
-		p	3			p_3
-		p	4			p_4
+	m	(Lnet/minecraft/unmapped/C_70943525;III)Lnet/minecraft/unmapped/C_28105876$C_74918097;	m_20870270		getRandomMobSpawnAt
+		p	1			mobCategory
+		p	2			x
+		p	3			y
+		p	4			z
 	m	()V	m_82212843		m_82212843
-	m	()V	m_05479399		m_05479399
-	m	()V	m_13848559		m_13848559
+	m	()V	m_05479399		awakenAllPlayers
+	m	()V	m_13848559		stopWeather
 	m	()Z	m_24351507		m_24351507
 	m	()V	m_65776351		m_65776351
 	m	()V	m_82871853		m_82871853
@@ -749,15 +749,15 @@ c	net/minecraft/unmapped/C_70668269
 	m	(Lnet/minecraft/unmapped/C_06007608;)V	m_21866916		m_21866916
 		p	1			p_1
 	m	()V	m_90037050		m_90037050
-	m	()Lnet/minecraft/unmapped/C_93816630;	m_68873436		m_68873436
-	m	(ZLnet/minecraft/unmapped/C_71803183;)V	m_53693471		m_53693471
-		p	1			p_1
-		p	2			p_2
-	m	()V	m_35534636		m_35534636
+	m	()Lnet/minecraft/unmapped/C_93816630;	m_68873436		getDimensionSpecificSpawn
+	m	(ZLnet/minecraft/unmapped/C_71803183;)V	m_53693471		save
+		p	1			force
+		p	2			progressListener
+	m	()V	m_35534636		saveLevelData
 	m	()Lnet/minecraft/unmapped/C_40996800;	m_32742606		m_32742606
 	m	(J)V	m_30966424		m_30966424
 		p	1			p_1
-	m	()Lnet/minecraft/unmapped/C_17889813;	m_17033380		m_17033380
+	m	()Lnet/minecraft/unmapped/C_17889813;	m_17033380		getChunkMap
 	m	()V	<clinit>		<clinit>
 c	net/minecraft/unmapped/C_71021207
 	m	(Lnet/minecraft/unmapped/C_64041439;DDD)V	<init>	<init>	
@@ -1431,8 +1431,8 @@ c	net/minecraft/unmapped/C_46773636		net/minecraft/unmapped/C_46773636
 		p	1			p_1
 	m	()V	run		run
 c	net/minecraft/unmapped/C_48364209		net/minecraft/world/SnooperPopulator
-	m	(Lnet/minecraft/unmapped/C_40266271;)V	m_97580428		m_97580428
-		p	1			p_1
+	m	(Lnet/minecraft/unmapped/C_40266271;)V	m_97580428		populateSnooper
+		p	1			snooper
 	m	(Lnet/minecraft/unmapped/C_40266271;)V	m_11536324		m_11536324
 		p	1			p_1
 c	net/minecraft/unmapped/C_51220604		net/minecraft/unmapped/C_51220604
@@ -1446,23 +1446,23 @@ c	net/minecraft/unmapped/C_51220604		net/minecraft/unmapped/C_51220604
 		p	1			p_1
 	m	(Lnet/minecraft/unmapped/C_88708284;)Ljava/lang/String;	m_81802680		m_81802680
 		p	1			p_1
-c	net/minecraft/unmapped/C_57884255		net/minecraft/unmapped/C_57884255
-	f	Lnet/minecraft/client/Minecraft;	f_18878932		f_18878932
-	f	Ljava/util/List;	f_43716359		f_43716359
+c	net/minecraft/unmapped/C_57884255		net/minecraft/client/multiplayer/ServerList
+	f	Lnet/minecraft/client/Minecraft;	f_18878932		minecraft
+	f	Ljava/util/List;	f_43716359		serverList
 	m	(Lnet/minecraft/client/Minecraft;)V	<init>		<init>
-		p	1			p_1
-	m	()V	m_61077496		m_61077496
-	m	()V	m_50190931		m_50190931
-	m	(I)Lnet/minecraft/unmapped/C_91543234;	m_74634226		m_74634226
-		p	1			p_1
-	m	(I)V	m_32776688		m_32776688
-		p	1			p_1
-	m	(Lnet/minecraft/unmapped/C_91543234;)V	m_09560277		m_09560277
-		p	1			p_1
-	m	()I	m_39715249		m_39715249
-	m	(II)V	m_88851313		m_88851313
-		p	1			p_1
-		p	2			p_2
+		p	1			minecraft
+	m	()V	m_61077496		load
+	m	()V	m_50190931		save
+	m	(I)Lnet/minecraft/unmapped/C_91543234;	m_74634226		get
+		p	1			index
+	m	(I)V	m_32776688		remove
+		p	1			thing
+	m	(Lnet/minecraft/unmapped/C_91543234;)V	m_09560277		add
+		p	1			server
+	m	()I	m_39715249		size
+	m	(II)V	m_88851313		swap
+		p	1			a
+		p	2			b
 	m	(ILnet/minecraft/unmapped/C_91543234;)V	m_85677793		m_85677793
 		p	1			p_1
 		p	2			p_2

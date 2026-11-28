@@ -296,14 +296,14 @@ c	net/minecraft/unmapped/C_29639016
 	m	(Ljava/lang/String;)V	m_77825103		m_77825103
 		p	1			p_1
 c	net/minecraft/unmapped/C_32232284
-	f	Z	f_93250883		f_93250883
-	m	(Lnet/minecraft/unmapped/C_42232651;DDDFF)V	m_36082280		m_36082280
-		p	1			p_1
-		p	2			p_2
-		p	4			p_4
-		p	6			p_6
-		p	8			p_8
-		p	9			p_9
+	f	Z	f_93250883		renderHitBoxes
+	m	(Lnet/minecraft/unmapped/C_42232651;DDDFF)V	m_36082280		renderHitbox
+		p	1			entity
+		p	2			x
+		p	4			y
+		p	6			z
+		p	8			rot
+		p	9			a
 c	net/minecraft/unmapped/C_34267874
 	f	Lnet/minecraft/unmapped/C_88708284;	f_33630533		f_33630533
 	m	(III)Z	m_05927187		m_05927187
@@ -404,17 +404,17 @@ c	net/minecraft/unmapped/C_42042215
 		p	1			p_1
 		p	2			p_2
 c	net/minecraft/unmapped/C_42232651
-	f	Z	f_74679545		f_74679545
+	f	Z	f_74679545		invulnerable
 	m	(Ljava/lang/String;FF)V	m_78335131		m_78335131
 		p	1			p_1
 		p	2			p_2
 		p	3			p_3
 	m	(Lnet/minecraft/unmapped/C_42232651;)Z	m_32024106		m_32024106
 		p	1			p_1
-	m	()Z	m_74739400		m_74739400
-	m	(Lnet/minecraft/unmapped/C_52791181;)V	m_93978925		m_93978925
-		p	1			p_1
-	m	()Z	m_80166531		m_80166531
+	m	()Z	m_74739400		isInvulnerable
+	m	(Lnet/minecraft/unmapped/C_52791181;)V	m_93978925		fillCrashReportCategory
+		p	1			category
+	m	()Z	m_80166531		displayFireAnimation
 c	net/minecraft/unmapped/C_42232651$91836059		91836059
 	f	Lnet/minecraft/unmapped/C_42232651;	f_02416543		f_02416543
 	m	(Lnet/minecraft/unmapped/C_42232651;)V	<init>		<init>
@@ -679,8 +679,8 @@ c	net/minecraft/unmapped/C_69835601
 		p	8			p_8
 		p	9			p_9
 c	net/minecraft/unmapped/C_70668269
-	f	Lnet/minecraft/unmapped/C_87391831;	f_14851560		f_14851560
-	m	()Lnet/minecraft/unmapped/C_87391831;	m_66039432		m_66039432
+	f	Lnet/minecraft/unmapped/C_87391831;	f_14851560		portalForcer
+	m	()Lnet/minecraft/unmapped/C_87391831;	m_66039432		getPortalForcer
 c	net/minecraft/unmapped/C_70737137
 	m	(Lnet/minecraft/unmapped/C_88708284;[Ljava/lang/Object;)V	m_71559598	addShapedRecipe	
 		p	1		result	
@@ -697,8 +697,8 @@ c	net/minecraft/unmapped/C_71700262
 	m	(Lnet/minecraft/unmapped/C_52791181;)V	m_93978925		m_93978925
 		p	1			p_1
 c	net/minecraft/unmapped/C_72103717
-	m	(I)Ljava/lang/Class;	m_20476782		m_20476782
-		p	0			p_0
+	m	(I)Ljava/lang/Class;	m_20476782		getClass
+		p	0			id
 c	net/minecraft/unmapped/C_72342472
 	m	(Ljava/lang/String;)Z	m_02071135		m_02071135
 		p	1			p_1
@@ -791,9 +791,9 @@ c	net/minecraft/unmapped/C_87105418
 	m	(Lnet/minecraft/unmapped/C_95198707;)Lnet/minecraft/unmapped/C_95198707;	m_28983965		m_28983965
 		p	1			p_1
 c	net/minecraft/unmapped/C_87391831
-	f	Lnet/minecraft/unmapped/C_70668269;	f_46331836		f_46331836
-	f	Lnet/minecraft/unmapped/C_68899226;	f_27051055		f_27051055
-	f	Ljava/util/List;	f_92525186		f_92525186
+	f	Lnet/minecraft/unmapped/C_70668269;	f_46331836		level
+	f	Lnet/minecraft/unmapped/C_68899226;	f_27051055		cachedPortals
+	f	Ljava/util/List;	f_92525186		cachedPortalKeys
 	m	()V	<init>	<init>	
 	m	(Lnet/minecraft/unmapped/C_64041439;Lnet/minecraft/unmapped/C_42232651;)Z	m_97885468	createPortal	
 		p	1		level	
@@ -815,30 +815,30 @@ c	net/minecraft/unmapped/C_87391831
 	m	(Lnet/minecraft/unmapped/C_70668269;)V	<init>		<init>
 		p	1			p_1
 	m	(Lnet/minecraft/unmapped/C_42232651;DDDF)V	m_72853764		force
-		p	1			p_1
-		p	2			p_2
-		p	4			p_4
-		p	6			p_6
-		p	8			p_8
+		p	1			e
+		p	2			xOriginal
+		p	4			yOriginal
+		p	6			zOriginal
+		p	8			yRotOriginal
 	m	(Lnet/minecraft/unmapped/C_42232651;DDDF)Z	m_80083400		findPortal
-		p	1			p_1
-		p	2			p_2
-		p	4			p_4
-		p	6			p_6
-		p	8			p_8
+		p	1			e
+		p	2			xOriginal
+		p	4			yOriginal
+		p	6			zOriginal
+		p	8			yRotOriginal
 	m	(Lnet/minecraft/unmapped/C_42232651;)Z	m_97885468		createPortal
-		p	1			p_1
+		p	1			e
 	m	(J)V	m_73235640		m_73235640
 		p	1			p_1
-c	net/minecraft/unmapped/C_87391831$C_94491636		C_94491636
-	f	J	f_24723741		f_24723741
+c	net/minecraft/unmapped/C_87391831$C_94491636		PortalPosition
+	f	J	f_24723741		lastUsed
 	f	Lnet/minecraft/unmapped/C_87391831;	f_30675181		f_30675181
 	m	(Lnet/minecraft/unmapped/C_87391831;IIIJ)V	<init>		<init>
 		p	1			p_1
-		p	2			p_2
-		p	3			p_3
-		p	4			p_4
-		p	5			p_5
+		p	2			x
+		p	3			y
+		p	4			z
+		p	5			time
 c	net/minecraft/unmapped/C_87563645
 	m	()V	m_13230383		m_13230383
 c	net/minecraft/unmapped/C_87711245
@@ -1117,8 +1117,8 @@ c	net/minecraft/unmapped/C_67691656
 		p	8			p_8
 		p	9			p_9
 c	net/minecraft/unmapped/C_83334639
-	m	(Lnet/minecraft/unmapped/C_42232651;)Lnet/minecraft/unmapped/C_83334639;	m_87863812		m_87863812
-		p	0			p_0
+	m	(Lnet/minecraft/unmapped/C_42232651;)Lnet/minecraft/unmapped/C_83334639;	m_87863812		thorns
+		p	0			source
 c	net/minecraft/unmapped/C_90287053
 	f	I	f_82867366	itemId	
 	f	I	f_60001400	auxValue	
@@ -1196,12 +1196,12 @@ c	net/minecraft/unmapped/C_76555210
 	m	(Lnet/minecraft/unmapped/C_88708284;)Z	m_59768312		m_59768312
 		p	1			p_1
 c	net/minecraft/unmapped/C_92498637
-	m	(Lnet/minecraft/unmapped/C_42232651;I)I	m_51038697		m_51038697
-		p	0			p_0
-		p	1			p_1
-	m	(Lnet/minecraft/unmapped/C_42232651;D)D	m_43564202		m_43564202
-		p	0			p_0
-		p	1			p_1
+	m	(Lnet/minecraft/unmapped/C_42232651;I)I	m_51038697		getFireAfterDampener
+		p	0			entity
+		p	1			time
+	m	(Lnet/minecraft/unmapped/C_42232651;D)D	m_43564202		getExplosionKnockbackAfterDampener
+		p	0			entity
+		p	1			power
 c	net/minecraft/unmapped/C_21462634
 	m	(Lnet/minecraft/unmapped/C_12248609;)V	m_16567894		m_16567894
 		p	1			p_1
@@ -1221,8 +1221,8 @@ c	net/minecraft/unmapped/C_56057114
 c	net/minecraft/unmapped/C_64283062
 	m	()V	m_77320506		m_77320506
 c	net/minecraft/unmapped/C_95198707
-	m	(Lnet/minecraft/unmapped/C_95198707;)Lnet/minecraft/unmapped/C_95198707;	m_28983965		m_28983965
-		p	1			p_1
+	m	(Lnet/minecraft/unmapped/C_95198707;)Lnet/minecraft/unmapped/C_95198707;	m_28983965		getBreedOffspring
+		p	1			target
 	m	(Lnet/minecraft/unmapped/C_40996800;)Z	m_18370723		m_18370723
 		p	1			p_1
 c	net/minecraft/unmapped/C_51593360

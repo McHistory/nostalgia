@@ -34,9 +34,9 @@ c	net/minecraft/server/MinecraftServer
 		p	1			p_1
 	m	()V	m_93101900		m_93101900
 	m	()Z	m_09475318		m_09475318
-	m	()I	m_38420057		m_38420057
-	m	()I	m_14761339		m_14761339
-	m	()Z	m_65878369		m_65878369
+	m	()I	m_38420057		getDefaultGameType
+	m	()I	m_14761339		getDefaultDifficulty
+	m	()Z	m_65878369		isHardcore
 	m	()Ljava/lang/String;	m_68944603		m_68944603
 	m	(Ljava/lang/String;)V	m_07444604		m_07444604
 		p	1			p_1
@@ -44,13 +44,13 @@ c	net/minecraft/server/MinecraftServer
 	m	()V	m_13726982		m_13726982
 	m	()V	m_69649500		m_69649500
 	m	()V	m_81284093		m_81284093
-	m	()Z	m_44062161		m_44062161
+	m	()Z	m_44062161		isNetherEnabled
 	m	()V	m_97993012		m_97993012
 	m	()I	m_49387054		m_49387054
-	m	()Ljava/lang/String;	m_65157856		m_65157856
-	m	(Ljava/security/KeyPair;)V	m_83959657		m_83959657
+	m	()Ljava/lang/String;	m_65157856		getLevelName
+	m	(Ljava/security/KeyPair;)V	m_83959657		setKeyPair
 		p	1			p_1
-	m	()Z	m_75619361		m_75619361
+	m	()Z	m_75619361		getSpawnMonsters
 	m	(Ljava/lang/String;)V	m_37093010		m_37093010
 		p	1			p_1
 	m	()Z	m_45654766		m_45654766
@@ -73,7 +73,7 @@ c	net/minecraft/server/MinecraftServer
 	m	(Ljava/lang/String;)V	m_02968104		m_02968104
 		p	1			p_1
 	m	()I	m_91931638		m_91931638
-	m	(I)V	m_16549731		m_16549731
+	m	(I)V	m_16549731		setMaxBuildHeight
 		p	1			p_1
 	m	()Z	m_22559215		m_22559215
 	m	()Lnet/minecraft/unmapped/C_29639016;	m_49852985		getPlayers
@@ -190,7 +190,7 @@ c	net/minecraft/unmapped/C_29639016
 		p	1			p_1
 	m	()Lnet/minecraft/unmapped/C_43194647;	m_74375556		m_74375556
 	m	()Lnet/minecraft/unmapped/C_43194647;	m_90601486		m_90601486
-	m	()Lnet/minecraft/server/MinecraftServer;	m_63868747		m_63868747
+	m	()Lnet/minecraft/server/MinecraftServer;	m_63868747		getServer
 c	net/minecraft/unmapped/C_34413895
 	m	()Lnet/minecraft/unmapped/C_40735137;	m_22794655	m_22794655	
 	m	(Lnet/minecraft/unmapped/C_64041439;)Lnet/minecraft/unmapped/C_40735137;	m_22794655		m_22794655
@@ -1214,11 +1214,11 @@ c	net/minecraft/unmapped/C_98800562
 		p	2			p_2
 		p	3			p_3
 		p	4			p_4
-c	net/minecraft/unmapped/C_06377171		net/minecraft/unmapped/C_06377171
+c	net/minecraft/unmapped/C_06377171		net/minecraft/server/dedicated/DedicatedServer
 	f	Ljava/util/List;	f_26544537		f_26544537
-	f	Lnet/minecraft/unmapped/C_47272505;	f_50804134		f_50804134
-	f	Lnet/minecraft/unmapped/C_08301761;	f_24072572		f_24072572
-	f	Lnet/minecraft/unmapped/C_68604032;	f_96537230		f_96537230
+	f	Lnet/minecraft/unmapped/C_47272505;	f_50804134		queryThreadGs4
+	f	Lnet/minecraft/unmapped/C_08301761;	f_24072572		rconThread
+	f	Lnet/minecraft/unmapped/C_68604032;	f_96537230		properties
 	f	Z	f_09255873		f_09255873
 	f	I	f_31940356		f_31940356
 	f	Lnet/minecraft/unmapped/C_37790612;	f_48983237		f_48983237
@@ -1340,9 +1340,9 @@ c	net/minecraft/unmapped/C_27739481		net/minecraft/unmapped/C_27739481
 		p	1			p_1
 	m	()Lnet/minecraft/unmapped/C_06377171;	m_85265461		m_85265461
 	m	()Lnet/minecraft/server/MinecraftServer;	m_63868747		m_63868747
-c	net/minecraft/unmapped/C_29144146		net/minecraft/unmapped/C_29144146
-	f	Lnet/minecraft/client/Minecraft;	f_19993683		f_19993683
-	f	Lnet/minecraft/unmapped/C_06007608;	f_33538648		f_33538648
+c	net/minecraft/unmapped/C_29144146		net/minecraft/client/server/IntegratedServer
+	f	Lnet/minecraft/client/Minecraft;	f_19993683		minecraft
+	f	Lnet/minecraft/unmapped/C_06007608;	f_33538648		settings
 	f	Lnet/minecraft/unmapped/C_51385776;	f_51960217		f_51960217
 	m	(Lnet/minecraft/client/Minecraft;Ljava/lang/String;Lnet/minecraft/unmapped/C_06007608;)V	<init>		<init>
 		p	1			p_1
@@ -1470,8 +1470,8 @@ c	net/minecraft/unmapped/C_35946251		net/minecraft/unmapped/C_35946251
 	m	()Lnet/minecraft/unmapped/C_58868350;	m_78271340		m_78271340
 	m	(I)V	m_36720517		m_36720517
 		p	1			p_1
-c	net/minecraft/unmapped/C_38632342		net/minecraft/unmapped/C_38632342
-	f	Ljava/util/Map;	f_34636468		f_34636468
+c	net/minecraft/unmapped/C_38632342		net/minecraft/util/InsensitiveStringMap
+	f	Ljava/util/Map;	f_34636468		map
 	m	()V	<init>		<init>
 	m	()I	size		size
 	m	()Z	isEmpty		isEmpty

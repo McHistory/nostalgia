@@ -14,7 +14,7 @@ c	net/minecraft/client/Minecraft$40298869		40298869
 	m	()Ljava/lang/String;	call		call
 	m	()Ljava/lang/Object;	call		call
 c	net/minecraft/server/MinecraftServer
-	f	Ljava/lang/String;	f_99410319		f_99410319
+	f	Ljava/lang/String;	f_99410319		levelName
 	m	(Ljava/lang/String;JLnet/minecraft/unmapped/C_61837504;)V	m_93447105	ensureLevelConversion	
 		p	1		p_1	
 		p	2		p_2	
@@ -24,7 +24,7 @@ c	net/minecraft/server/MinecraftServer
 		p	2			p_2
 		p	3			p_3
 		p	5			p_5
-	m	(Ljava/lang/String;)V	m_16738208		m_16738208
+	m	(Ljava/lang/String;)V	m_16738208		setLevelName
 		p	1			p_1
 c	net/minecraft/server/MinecraftServer$77014452		77014452
 	f	Lnet/minecraft/server/MinecraftServer;	f_70340643		f_70340643
@@ -33,11 +33,11 @@ c	net/minecraft/server/MinecraftServer$77014452		77014452
 	m	()Ljava/lang/String;	call		call
 	m	()Ljava/lang/Object;	call		call
 c	net/minecraft/unmapped/C_70668269
-	f	[Lnet/minecraft/unmapped/C_70668269$C_54784176;	f_03507909		f_03507909
-	f	I	f_93220123		f_93220123
-	m	()V	m_31310474		m_31310474
-	m	(Lnet/minecraft/unmapped/C_17024244;)Z	m_58850860		m_58850860
-		p	1			p_1
+	f	[Lnet/minecraft/unmapped/C_70668269$C_54784176;	f_03507909		tileEvents
+	f	I	f_93220123		activeTileEventsList
+	m	()V	m_31310474		runTileEvents
+	m	(Lnet/minecraft/unmapped/C_17024244;)Z	m_58850860		doTileEvent
+		p	1			te
 c	net/minecraft/unmapped/C_70668269$14606670		14606670
 c	net/minecraft/unmapped/C_70668269$C_54784176		C_54784176
 	m	()V	<init>		<init>
@@ -89,20 +89,20 @@ c	net/minecraft/unmapped/C_84711441
 		p	1		p_1	
 	m	(Ljava/net/InetAddress;)V	m_70116138		m_70116138
 		p	1			p_1
-c	net/minecraft/unmapped/C_17024244		net/minecraft/unmapped/C_17024244
-	f	I	f_42738054		f_42738054
-	f	I	f_63898346		f_63898346
-	f	I	f_18126844		f_18126844
-	f	I	f_94906184		f_94906184
-	f	I	f_25110361		f_25110361
+c	net/minecraft/unmapped/C_17024244		net/minecraft/world/level/TileEventData
+	f	I	f_42738054		x
+	f	I	f_63898346		y
+	f	I	f_18126844		z
+	f	I	f_94906184		paramA
+	f	I	f_25110361		paramB
 	m	(IIIII)V	<init>		<init>
 		p	1			p_1
 		p	2			p_2
 		p	3			p_3
 		p	4			p_4
 		p	5			p_5
-	m	()I	m_03129993		m_03129993
-	m	()I	m_30383838		m_30383838
-	m	()I	m_52319572		m_52319572
-	m	()I	m_65528522		m_65528522
-	m	()I	m_37611152		m_37611152
+	m	()I	m_03129993		getX
+	m	()I	m_30383838		getY
+	m	()I	m_52319572		getZ
+	m	()I	m_65528522		getParamA
+	m	()I	m_37611152		getParamB

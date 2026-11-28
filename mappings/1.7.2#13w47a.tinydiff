@@ -47,7 +47,7 @@ c	net/minecraft/unmapped/C_72410450
 	f	Ljava/lang/String;	f_05876608	title	
 c	net/minecraft/unmapped/C_74425583
 	m	()V	m_81812249		m_81812249
-	m	()V	m_68756539		m_68756539
+	m	()V	m_68756539		onLeaveCombat
 c	net/minecraft/unmapped/C_76792751
 	f	[Ljava/lang/String;	f_71546342		f_71546342
 	f	[Ljava/lang/String;	f_31990389		f_31990389
@@ -115,7 +115,7 @@ c	net/minecraft/unmapped/C_37890664
 	m	()Ljava/lang/String;	m_17540550		m_17540550
 c	net/minecraft/unmapped/C_45710442
 	f	I	f_77299971		f_77299971
-	f	I	f_17665598		f_17665598
+	f	I	f_17665598		combatEndTime
 c	net/minecraft/unmapped/C_60644964
 	m	()Ljava/lang/String;	m_54653744	m_54653744	
 	m	()Lnet/minecraft/unmapped/C_23620635;	m_50542167		m_50542167
@@ -304,16 +304,16 @@ c	net/minecraft/unmapped/C_65794096$96161026
 	m	(Lnet/minecraft/unmapped/C_65794096;)V	<init>		<init>
 		p	1			p_1
 c	net/minecraft/unmapped/C_75889634
-	f	Ljava/lang/String;	f_49070687	f_49070687	
-	f	Lnet/minecraft/unmapped/C_95231345;	f_49070687		f_49070687
+	f	Ljava/lang/String;	f_49070687	description	
+	f	Lnet/minecraft/unmapped/C_95231345;	f_49070687		description
 	m	(Ljava/lang/String;I)V	<init>	<init>	
 		p	1		p_1	
 		p	2		p_2	
-	m	()Ljava/lang/String;	m_83877040	m_83877040	
+	m	()Ljava/lang/String;	m_83877040	getDescription	
 	m	(Lnet/minecraft/unmapped/C_95231345;I)V	<init>		<init>
-		p	1			p_1
-		p	2			p_2
-	m	()Lnet/minecraft/unmapped/C_95231345;	m_83877040		m_83877040
+		p	1			description
+		p	2			packFormat
+	m	()Lnet/minecraft/unmapped/C_95231345;	m_83877040		getDescription
 c	net/minecraft/unmapped/C_83067593
 	f	Ljava/util/concurrent/atomic/AtomicInteger;	f_24954717	f_24954717	
 c	net/minecraft/unmapped/C_83067593$26562190
@@ -361,9 +361,9 @@ c	net/minecraft/unmapped/C_64800512
 		p	1			p_1
 		p	2			p_2
 c	net/minecraft/unmapped/C_67393525
-	m	(Lcom/google/gson/JsonObject;Ljava/lang/String;)Lcom/google/gson/JsonObject;	m_59221684		m_59221684
-		p	0			p_0
-		p	1			p_1
+	m	(Lcom/google/gson/JsonObject;Ljava/lang/String;)Lcom/google/gson/JsonObject;	m_59221684		getAsJsonObject
+		p	0			object
+		p	1			name
 c	net/minecraft/unmapped/C_88217475
 	f	Ljava/lang/String;	f_47557993	f_47557993	
 	f	Lnet/minecraft/unmapped/C_23620635;	f_47557993		f_47557993

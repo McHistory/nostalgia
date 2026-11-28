@@ -43,8 +43,8 @@ c	net/minecraft/unmapped/C_03009146
 		p	2		data	
 	m	()V	<init>		<init>
 	m	([B)V	<init>		<init>
-		p	1			p_1
-	m	()[B	m_28487305		m_28487305
+		p	1			data
+	m	()[B	m_28487305		getAsByteArray
 c	net/minecraft/unmapped/C_03140863
 	f	Lnet/minecraft/unmapped/C_52500310;	f_30872951		f_30872951
 	f	Lnet/minecraft/unmapped/C_64800512;	f_09638115		f_09638115
@@ -81,10 +81,10 @@ c	net/minecraft/unmapped/C_06774341
 	m	(Ljava/lang/String;)V	m_49114291		m_49114291
 		p	1			p_1
 c	net/minecraft/unmapped/C_08565163
-	m	(Lnet/minecraft/unmapped/C_97075175;Ljava/io/DataOutput;)V	m_14405798		m_14405798
-		p	0			p_0
-		p	1			p_1
-	m	(Ljava/io/DataInput;I)Lnet/minecraft/unmapped/C_97075175;	m_41629986		m_41629986
+	m	(Lnet/minecraft/unmapped/C_97075175;Ljava/io/DataOutput;)V	m_14405798		writeUnnamedTag
+		p	0			tag
+		p	1			output
+	m	(Ljava/io/DataInput;I)Lnet/minecraft/unmapped/C_97075175;	m_41629986		readUnnamedTag
 		p	0			p_0
 		p	1			p_1
 c	net/minecraft/unmapped/C_15723796
@@ -227,16 +227,16 @@ c	net/minecraft/unmapped/C_74087615
 		p	2		value	
 	m	(Ljava/lang/String;)V	<init>	<init>	
 		p	1		p_1	
-	m	()Ljava/util/Set;	m_02596842		m_02596842
-	m	(Ljava/lang/String;Lnet/minecraft/unmapped/C_97075175;Ljava/io/DataOutput;)V	m_10719276		m_10719276
+	m	()Ljava/util/Set;	m_02596842		getAllKeys
+	m	(Ljava/lang/String;Lnet/minecraft/unmapped/C_97075175;Ljava/io/DataOutput;)V	m_10719276		writeNamedTag
+		p	0			name
+		p	1			tag
+		p	2			output
+	m	(Ljava/io/DataInput;)B	m_58144896		readNamedTagType
 		p	0			p_0
-		p	1			p_1
-		p	2			p_2
-	m	(Ljava/io/DataInput;)B	m_58144896		m_58144896
+	m	(Ljava/io/DataInput;)Ljava/lang/String;	m_70228505		readNamedTagName
 		p	0			p_0
-	m	(Ljava/io/DataInput;)Ljava/lang/String;	m_70228505		m_70228505
-		p	0			p_0
-	m	(BLjava/lang/String;Ljava/io/DataInput;I)Lnet/minecraft/unmapped/C_97075175;	m_12254262		m_12254262
+	m	(BLjava/lang/String;Ljava/io/DataInput;I)Lnet/minecraft/unmapped/C_97075175;	m_12254262		readNamedTagData
 		p	0			p_0
 		p	1			p_1
 		p	2			p_2
@@ -385,7 +385,7 @@ c	net/minecraft/unmapped/C_97075175
 		p	1		p_1	
 	m	()V	<init>		<init>
 	m	(B)Lnet/minecraft/unmapped/C_97075175;	m_48721527		newTag
-		p	0			p_0
+		p	0			type
 c	net/minecraft/unmapped/C_97075175$C_05498849
 	m	(Ljava/lang/String;)V	<init>	<init>	
 		p	1		p_1	
@@ -414,8 +414,8 @@ c	net/minecraft/unmapped/C_67412986
 		p	2		data	
 	m	()V	<init>		<init>
 	m	([I)V	<init>		<init>
-		p	1			p_1
-	m	()[I	m_03787618		m_03787618
+		p	1			data
+	m	()[I	m_03787618		getAsIntArray
 c	net/minecraft/unmapped/C_08317554
 	m	(Ljava/net/URL;)Ljava/lang/String;	m_76157753		m_76157753
 		p	0			p_0
@@ -484,7 +484,7 @@ c	net/minecraft/unmapped/C_74688326
 		p	1			p_1
 		p	2			p_2
 c	net/minecraft/unmapped/C_83717615
-	f	I	f_38987210		f_38987210
+	f	I	f_38987210		maxMipLevel
 	f	I	f_86350543		f_86350543
 	m	(I)V	m_12798976		m_12798976
 		p	1			p_1
@@ -502,17 +502,17 @@ c	net/minecraft/unmapped/C_88095733
 		p	6		p_6	
 	m	(Z)V	m_50780568	m_50780568	
 		p	0		p_0	
-	m	(II[I)[[I	m_28907107		m_28907107
+	m	(II[I)[[I	m_28907107		generateMipLevels
 		p	0			p_0
 		p	1			p_1
 		p	2			p_2
-	m	(IIIIZ)I	m_62479416		m_62479416
+	m	(IIIIZ)I	m_62479416		alphaBlend
 		p	0			p_0
 		p	1			p_1
 		p	2			p_2
 		p	3			p_3
 		p	4			p_4
-	m	(IIIII)I	m_47697035		m_47697035
+	m	(IIIII)I	m_47697035		getPow22
 		p	0			p_0
 		p	1			p_1
 		p	2			p_2
@@ -536,7 +536,7 @@ c	net/minecraft/unmapped/C_88095733
 		p	6			p_6
 		p	7			p_7
 		p	8			p_8
-	m	(IIIIF)V	m_61203225		m_61203225
+	m	(IIIIF)V	m_61203225		prepareImage
 		p	0			p_0
 		p	1			p_1
 		p	2			p_2
@@ -947,66 +947,66 @@ c	net/minecraft/unmapped/C_64800512		net/minecraft/unmapped/C_64800512
 	m	()Ljava/lang/String;	m_03666830		m_03666830
 	m	(Ljava/lang/String;)Lnet/minecraft/unmapped/C_06196994;	m_26654123		m_26654123
 		p	1			p_1
-c	net/minecraft/unmapped/C_67393525		net/minecraft/unmapped/C_67393525
-	m	(Lcom/google/gson/JsonObject;Ljava/lang/String;)Z	m_64609927		m_64609927
-		p	0			p_0
-		p	1			p_1
-	m	(Lcom/google/gson/JsonElement;)Z	m_17295133		m_17295133
-		p	0			p_0
-	m	(Lcom/google/gson/JsonObject;Ljava/lang/String;)Z	m_81437108		m_81437108
-		p	0			p_0
-		p	1			p_1
-	m	(Lcom/google/gson/JsonObject;Ljava/lang/String;)Z	m_23165697		m_23165697
-		p	0			p_0
-		p	1			p_1
-	m	(Lcom/google/gson/JsonObject;Ljava/lang/String;)Z	m_34914527		m_34914527
-		p	0			p_0
-		p	1			p_1
-	m	(Lcom/google/gson/JsonElement;Ljava/lang/String;)Ljava/lang/String;	m_47409303		m_47409303
-		p	0			p_0
-		p	1			p_1
-	m	(Lcom/google/gson/JsonObject;Ljava/lang/String;)Ljava/lang/String;	m_99490764		m_99490764
-		p	0			p_0
-		p	1			p_1
-	m	(Lcom/google/gson/JsonElement;Ljava/lang/String;)Z	m_09505315		m_09505315
-		p	0			p_0
-		p	1			p_1
-	m	(Lcom/google/gson/JsonObject;Ljava/lang/String;Z)Z	m_86929987		m_86929987
-		p	0			p_0
-		p	1			p_1
-		p	2			p_2
-	m	(Lcom/google/gson/JsonElement;Ljava/lang/String;)F	m_27806565		m_27806565
-		p	0			p_0
-		p	1			p_1
-	m	(Lcom/google/gson/JsonElement;Ljava/lang/String;)I	m_83149074		m_83149074
-		p	0			p_0
-		p	1			p_1
-	m	(Lcom/google/gson/JsonObject;Ljava/lang/String;)I	m_73137305		m_73137305
-		p	0			p_0
-		p	1			p_1
-	m	(Lcom/google/gson/JsonObject;Ljava/lang/String;I)I	m_70139166		m_70139166
-		p	0			p_0
-		p	1			p_1
-		p	2			p_2
-	m	(Lcom/google/gson/JsonElement;Ljava/lang/String;)Lcom/google/gson/JsonObject;	m_67617415		m_67617415
-		p	0			p_0
-		p	1			p_1
-	m	(Lcom/google/gson/JsonObject;Ljava/lang/String;Lcom/google/gson/JsonObject;)Lcom/google/gson/JsonObject;	m_24275284		m_24275284
-		p	0			p_0
-		p	1			p_1
-		p	2			p_2
-	m	(Lcom/google/gson/JsonElement;Ljava/lang/String;)Lcom/google/gson/JsonArray;	m_95416894		m_95416894
-		p	0			p_0
-		p	1			p_1
-	m	(Lcom/google/gson/JsonObject;Ljava/lang/String;)Lcom/google/gson/JsonArray;	m_79311877		m_79311877
-		p	0			p_0
-		p	1			p_1
-	m	(Lcom/google/gson/JsonObject;Ljava/lang/String;Lcom/google/gson/JsonArray;)Lcom/google/gson/JsonArray;	m_22396191		m_22396191
-		p	0			p_0
-		p	1			p_1
-		p	2			p_2
-	m	(Lcom/google/gson/JsonElement;)Ljava/lang/String;	m_84637414		m_84637414
-		p	0			p_0
+c	net/minecraft/unmapped/C_67393525		net/minecraft/util/GsonHelper
+	m	(Lcom/google/gson/JsonObject;Ljava/lang/String;)Z	m_64609927		isStringValue
+		p	0			node
+		p	1			name
+	m	(Lcom/google/gson/JsonElement;)Z	m_17295133		isStringValue
+		p	0			node
+	m	(Lcom/google/gson/JsonObject;Ljava/lang/String;)Z	m_81437108		isArrayNode
+		p	0			node
+		p	1			name
+	m	(Lcom/google/gson/JsonObject;Ljava/lang/String;)Z	m_23165697		isValidPrimitive
+		p	0			node
+		p	1			name
+	m	(Lcom/google/gson/JsonObject;Ljava/lang/String;)Z	m_34914527		isValidNode
+		p	0			node
+		p	1			name
+	m	(Lcom/google/gson/JsonElement;Ljava/lang/String;)Ljava/lang/String;	m_47409303		convertToString
+		p	0			element
+		p	1			name
+	m	(Lcom/google/gson/JsonObject;Ljava/lang/String;)Ljava/lang/String;	m_99490764		getAsString
+		p	0			object
+		p	1			name
+	m	(Lcom/google/gson/JsonElement;Ljava/lang/String;)Z	m_09505315		convertToBoolean
+		p	0			element
+		p	1			name
+	m	(Lcom/google/gson/JsonObject;Ljava/lang/String;Z)Z	m_86929987		getAsBoolean
+		p	0			object
+		p	1			name
+		p	2			def
+	m	(Lcom/google/gson/JsonElement;Ljava/lang/String;)F	m_27806565		convertToFloat
+		p	0			element
+		p	1			name
+	m	(Lcom/google/gson/JsonElement;Ljava/lang/String;)I	m_83149074		convertToInt
+		p	0			element
+		p	1			name
+	m	(Lcom/google/gson/JsonObject;Ljava/lang/String;)I	m_73137305		getAsInt
+		p	0			object
+		p	1			name
+	m	(Lcom/google/gson/JsonObject;Ljava/lang/String;I)I	m_70139166		getAsInt
+		p	0			object
+		p	1			name
+		p	2			def
+	m	(Lcom/google/gson/JsonElement;Ljava/lang/String;)Lcom/google/gson/JsonObject;	m_67617415		convertToJsonObject
+		p	0			element
+		p	1			name
+	m	(Lcom/google/gson/JsonObject;Ljava/lang/String;Lcom/google/gson/JsonObject;)Lcom/google/gson/JsonObject;	m_24275284		getAsJsonObject
+		p	0			object
+		p	1			name
+		p	2			def
+	m	(Lcom/google/gson/JsonElement;Ljava/lang/String;)Lcom/google/gson/JsonArray;	m_95416894		convertToJsonArray
+		p	0			element
+		p	1			name
+	m	(Lcom/google/gson/JsonObject;Ljava/lang/String;)Lcom/google/gson/JsonArray;	m_79311877		getAsJsonArray
+		p	0			object
+		p	1			name
+	m	(Lcom/google/gson/JsonObject;Ljava/lang/String;Lcom/google/gson/JsonArray;)Lcom/google/gson/JsonArray;	m_22396191		getAsJsonArray
+		p	0			object
+		p	1			name
+		p	2			def
+	m	(Lcom/google/gson/JsonElement;)Ljava/lang/String;	m_84637414		getType
+		p	0			element
 c	net/minecraft/unmapped/C_74224721		net/minecraft/unmapped/C_74224721
 	f	Lnet/minecraft/unmapped/C_74224721$C_35001818;	f_90360473		f_90360473
 	f	Ljava/lang/String;	f_12808840		f_12808840

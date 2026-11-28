@@ -28,18 +28,18 @@ c	net/minecraft/server/MinecraftServer
 	f	Lnet/minecraft/unmapped/C_11520433;	f_22049599		f_22049599
 	f	Ljava/util/Random;	f_53097450		f_53097450
 	f	J	f_51139594		f_51139594
-	m	(I)V	m_92698909	m_92698909	
-		p	1		p_1	
-	m	()I	m_14761339	m_14761339	
+	m	(I)V	m_92698909	setDifficulty	
+		p	1		difficulty	
+	m	()I	m_14761339	getDefaultDifficulty	
 	m	(ZZ)V	m_77839607	saveAllChunks	
 		p	1		p_1	
 		p	2		p_2	
-	m	()Lnet/minecraft/unmapped/C_57526564;	m_14761339		m_14761339
+	m	()Lnet/minecraft/unmapped/C_57526564;	m_14761339		getDefaultDifficulty
 	m	(Z)V	m_77839607		saveAllChunks
 		p	1			p_1
 	m	(Lnet/minecraft/unmapped/C_11520433;)V	m_83076013		m_83076013
 		p	1			p_1
-	m	(Lnet/minecraft/unmapped/C_57526564;)V	m_92698909		m_92698909
+	m	(Lnet/minecraft/unmapped/C_57526564;)V	m_92698909		setDifficulty
 		p	1			p_1
 	m	()Lnet/minecraft/unmapped/C_11520433;	m_74517385		m_74517385
 c	net/minecraft/unmapped/C_03408293
@@ -1857,11 +1857,11 @@ c	net/minecraft/unmapped/C_89634238
 	m	(Lnet/minecraft/unmapped/C_23730550;)V	m_40620474		m_40620474
 		p	1			p_1
 c	net/minecraft/unmapped/C_91543234
-	f	Ljava/lang/String;	f_54272623		f_54272623
-	f	Ljava/lang/String;	f_40313568		f_40313568
-	m	()Ljava/lang/String;	m_93007113		m_93007113
-	m	(Ljava/lang/String;)V	m_19541485		m_19541485
-		p	1			p_1
+	f	Ljava/lang/String;	f_54272623		playerList
+	f	Ljava/lang/String;	f_40313568		iconB64
+	m	()Ljava/lang/String;	m_93007113		getIconB64
+	m	(Ljava/lang/String;)V	m_19541485		setIconB64
+		p	1			b64
 c	net/minecraft/unmapped/C_65879772	net/minecraft/network/packet/ContainerButtonClickPacket	
 	f	I	f_57296517	containerId	
 	f	I	f_18209389	buttonId	
@@ -2322,7 +2322,7 @@ c	net/minecraft/unmapped/C_37218927
 	m	(Lnet/minecraft/unmapped/C_23730550;)V	m_30563755		m_30563755
 		p	1			p_1
 c	net/minecraft/unmapped/C_52359403
-	m	()V	m_39685013		m_39685013
+	m	()V	m_39685013		releaseId
 c	net/minecraft/unmapped/C_53729405
 	m	()I	m_85604015	m_85604015	
 	m	(Ljava/io/DataInput;)V	m_13296744	m_13296744	
@@ -2379,8 +2379,8 @@ c	net/minecraft/unmapped/C_74688326
 		p	1			p_1
 		p	2			p_2
 		p	3			p_3
-	m	(I)V	m_11457180		m_11457180
-		p	1			p_1
+	m	(I)V	m_11457180		applyMipmapping
+		p	1			levels
 	m	([[I)V	m_37566295		m_37566295
 		p	1			p_1
 	m	([[III)[[I	m_64637677		m_64637677
@@ -2432,7 +2432,7 @@ c	net/minecraft/unmapped/C_74445000
 		p	1			p_1
 c	net/minecraft/unmapped/C_88095733
 	f	I	f_76550465	f_76550465	
-	m	(II[I)[[I	m_28907107	m_28907107	
+	m	(II[I)[[I	m_28907107	generateMipLevels	
 		p	0		p_0	
 		p	1		p_1	
 		p	2		p_2	
@@ -2441,11 +2441,11 @@ c	net/minecraft/unmapped/C_88095733
 		p	1		p_1	
 		p	2		p_2	
 	m	()I	m_58793202	m_58793202	
-	m	()I	m_92095050		m_92095050
-	m	(II[[I)[[I	m_28907107		m_28907107
-		p	0			p_0
-		p	1			p_1
-		p	2			p_2
+	m	()I	m_92095050		generateTextureId
+	m	(II[[I)[[I	m_28907107		generateMipLevels
+		p	0			levels
+		p	1			width
+		p	2			source
 	m	([IIII)[I	m_79092847		m_79092847
 		p	0			p_0
 		p	1			p_1
@@ -2584,25 +2584,25 @@ c	net/minecraft/unmapped/C_72641285
 		p	1		p_1	
 	m	(Lio/netty/buffer/ByteBuf;)V	m_89937035		m_89937035
 		p	1			p_1
-c	net/minecraft/unmapped/C_04635774		net/minecraft/unmapped/C_04635774
-	f	Lio/netty/buffer/ByteBuf;	f_93608709		f_93608709
+c	net/minecraft/unmapped/C_04635774		net/minecraft/network/FriendlyByteBuf
+	f	Lio/netty/buffer/ByteBuf;	f_93608709		source
 	m	(Lio/netty/buffer/ByteBuf;)V	<init>		<init>
-		p	1			p_1
-	m	(I)I	m_87115661		m_87115661
-		p	0			p_0
-	m	()I	m_28964917		m_28964917
-	m	(I)V	m_33842999		m_33842999
-		p	1			p_1
-	m	(Lnet/minecraft/unmapped/C_74087615;)V	m_71567793		m_71567793
-		p	1			p_1
-	m	()Lnet/minecraft/unmapped/C_74087615;	m_84508545		m_84508545
-	m	(Lnet/minecraft/unmapped/C_88708284;)V	m_68255848		m_68255848
-		p	1			p_1
-	m	()Lnet/minecraft/unmapped/C_88708284;	m_46230597		m_46230597
-	m	(I)Ljava/lang/String;	m_01360465		m_01360465
-		p	1			p_1
-	m	(Ljava/lang/String;)V	m_67283893		m_67283893
-		p	1			p_1
+		p	1			source
+	m	(I)I	m_87115661		getVarIntSize
+		p	0			value
+	m	()I	m_28964917		readVarInt
+	m	(I)V	m_33842999		writeVarInt
+		p	1			value
+	m	(Lnet/minecraft/unmapped/C_74087615;)V	m_71567793		writeNbt
+		p	1			tag
+	m	()Lnet/minecraft/unmapped/C_74087615;	m_84508545		readNbt
+	m	(Lnet/minecraft/unmapped/C_88708284;)V	m_68255848		writeItem
+		p	1			value
+	m	()Lnet/minecraft/unmapped/C_88708284;	m_46230597		readItem
+	m	(I)Ljava/lang/String;	m_01360465		readUtf
+		p	1			maxLength
+	m	(Ljava/lang/String;)V	m_67283893		writeUtf
+		p	1			value
 	m	()I	capacity		capacity
 	m	(I)Lio/netty/buffer/ByteBuf;	capacity		capacity
 		p	1			p_1
@@ -3025,16 +3025,16 @@ c	net/minecraft/unmapped/C_07903507		net/minecraft/unmapped/C_07903507
 	m	()Z	m_21917298		m_21917298
 	m	(Lnet/minecraft/unmapped/C_10918870;)V	m_04853589		m_04853589
 		p	1			p_1
-c	net/minecraft/unmapped/C_08836320		net/minecraft/unmapped/C_08836320
+c	net/minecraft/unmapped/C_08836320		net/minecraft/network/Varint21LengthFieldPrepender
 	m	()V	<init>		<init>
 	m	(Lio/netty/channel/ChannelHandlerContext;Lio/netty/buffer/ByteBuf;Lio/netty/buffer/ByteBuf;)V	encode		encode
 		p	1			p_1
 		p	2			p_2
 		p	3			p_3
 	m	(Lio/netty/channel/ChannelHandlerContext;Ljava/lang/Object;Lio/netty/buffer/ByteBuf;)V	encode		encode
-		p	1			p_1
-		p	2			p_2
-		p	3			p_3
+		p	1			ctx
+		p	2			msg
+		p	3			out
 c	net/minecraft/unmapped/C_09234308		net/minecraft/unmapped/C_09234308
 	m	(Lnet/minecraft/unmapped/C_52280265;)V	m_17483587		m_17483587
 		p	1			p_1
@@ -3795,14 +3795,14 @@ c	net/minecraft/unmapped/C_56712964		net/minecraft/unmapped/C_56712964
 		p	1			p_1
 		p	2			p_2
 		p	3			p_3
-c	net/minecraft/unmapped/C_57526564		net/minecraft/unmapped/C_57526564
-	f	Lnet/minecraft/unmapped/C_57526564;	f_55214254		f_55214254
-	f	Lnet/minecraft/unmapped/C_57526564;	f_05043782		f_05043782
-	f	Lnet/minecraft/unmapped/C_57526564;	f_88174508		f_88174508
-	f	Lnet/minecraft/unmapped/C_57526564;	f_49834737		f_49834737
-	f	[Lnet/minecraft/unmapped/C_57526564;	f_05401363		f_05401363
-	f	I	f_49301327		f_49301327
-	f	Ljava/lang/String;	f_31034794		f_31034794
+c	net/minecraft/unmapped/C_57526564		net/minecraft/world/Difficulty
+	f	Lnet/minecraft/unmapped/C_57526564;	f_55214254		PEACEFUL
+	f	Lnet/minecraft/unmapped/C_57526564;	f_05043782		EASY
+	f	Lnet/minecraft/unmapped/C_57526564;	f_88174508		NORMAL
+	f	Lnet/minecraft/unmapped/C_57526564;	f_49834737		HARD
+	f	[Lnet/minecraft/unmapped/C_57526564;	f_05401363		BY_ID
+	f	I	f_49301327		id
+	f	Ljava/lang/String;	f_31034794		key
 	f	[Lnet/minecraft/unmapped/C_57526564;	f_49841021		f_49841021
 	m	()[Lnet/minecraft/unmapped/C_57526564;	values		values
 	m	(Ljava/lang/String;)Lnet/minecraft/unmapped/C_57526564;	valueOf		valueOf
@@ -3810,12 +3810,12 @@ c	net/minecraft/unmapped/C_57526564		net/minecraft/unmapped/C_57526564
 	m	(Ljava/lang/String;IILjava/lang/String;)V	<init>		<init>
 		p	1			p_1
 		p	2			p_2
-		p	3			p_3
-		p	4			p_4
-	m	()I	m_51872024		m_51872024
-	m	(I)Lnet/minecraft/unmapped/C_57526564;	m_64698342		m_64698342
-		p	0			p_0
-	m	()Ljava/lang/String;	m_23914452		m_23914452
+		p	3			id
+		p	4			key
+	m	()I	m_51872024		getId
+	m	(I)Lnet/minecraft/unmapped/C_57526564;	m_64698342		byId
+		p	0			id
+	m	()Ljava/lang/String;	m_23914452		getKey
 	m	()V	<clinit>		<clinit>
 c	net/minecraft/unmapped/C_59311987		net/minecraft/unmapped/C_59311987
 	f	Ljava/lang/String;	f_61121980		f_61121980

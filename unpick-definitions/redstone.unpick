@@ -1,0 +1,26 @@
+v2
+
+constant redstone net/minecraft/world/level/redstone/Redstone SIGNAL_NONE
+#constant redstone net/minecraft/world/level/redstone/Redstone SIGNAL_MIN
+constant redstone net/minecraft/world/level/redstone/Redstone SIGNAL_MAX
+
+target_method net/minecraft/world/level/LevelSource getDirectSignal (IIII)I
+	return redstone
+
+target_method net/minecraft/world/level/Level getDirectSignalTo (III)I
+	return redstone
+
+target_method net/minecraft/world/level/Level getSignal (IIII)I
+	return redstone
+
+target_method net/minecraft/world/level/Level getBestNeighborSignal (III)I
+	return redstone
+
+target_method net/minecraft/world/level/tile/Tile getDirectSignal (Lnet/minecraft/world/level/LevelSource;IIII)I
+	return redstone
+
+target_method net/minecraft/world/level/tile/BasePressurePlateTile getSignalForData (I)I
+	return redstone
+
+target_method net/minecraft/world/level/tile/BasePressurePlateTile getDataForSignal (I)I
+	param 0 redstone

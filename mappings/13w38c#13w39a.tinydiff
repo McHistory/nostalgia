@@ -498,7 +498,7 @@ c	net/minecraft/unmapped/C_88380901
 c	net/minecraft/unmapped/C_48364209
 	m	()Lnet/minecraft/unmapped/C_41861935;	m_52431783	m_52431783	
 c	net/minecraft/unmapped/C_57884255
-	f	Lorg/apache/logging/log4j/Logger;	f_30106676		f_30106676
+	f	Lorg/apache/logging/log4j/Logger;	f_30106676		LOGGER
 	m	()V	<clinit>		<clinit>
 c	net/minecraft/unmapped/C_06377171
 	f	Lnet/minecraft/unmapped/C_41861935;	f_06274584	f_06274584	
@@ -800,7 +800,7 @@ c	net/minecraft/unmapped/C_82605901
 	m	()Lorg/apache/logging/log4j/Logger;	m_63996281		m_63996281
 	m	()V	<clinit>		<clinit>
 c	net/minecraft/unmapped/C_83717615
-	f	Lorg/apache/logging/log4j/Logger;	f_02317226		f_02317226
+	f	Lorg/apache/logging/log4j/Logger;	f_02317226		LOGGER
 c	net/minecraft/unmapped/C_84275957
 	f	Lorg/apache/logging/log4j/Logger;	f_93971495		f_93971495
 	m	()V	<clinit>		<clinit>
@@ -817,7 +817,7 @@ c	net/minecraft/unmapped/C_11429682
 		p	0			p_0
 	m	()V	<clinit>		<clinit>
 c	net/minecraft/unmapped/C_16953354
-	f	Lorg/apache/logging/log4j/Logger;	f_08298541		f_08298541
+	f	Lorg/apache/logging/log4j/Logger;	f_08298541		LOGGER
 c	net/minecraft/unmapped/C_23527099
 	m	(Lnet/minecraft/unmapped/C_64041439;Ljava/lang/String;)V	<init>	<init>	
 		p	1		p_1	
@@ -860,16 +860,16 @@ c	net/minecraft/unmapped/C_75568734
 	f	Lorg/apache/logging/log4j/Logger;	f_13085919		f_13085919
 	m	()V	<clinit>		<clinit>
 c	net/minecraft/unmapped/C_79160967
-	f	Lorg/apache/logging/log4j/Logger;	f_90546273		f_90546273
+	f	Lorg/apache/logging/log4j/Logger;	f_90546273		LOGGER
 c	net/minecraft/unmapped/C_82850287
-	f	Lorg/apache/logging/log4j/Logger;	f_75786314		f_75786314
-	m	(Lnet/minecraft/unmapped/C_33220211;Lnet/minecraft/unmapped/C_79370641;Lnet/minecraft/unmapped/C_41861935;)V	m_27154889	m_27154889	
+	f	Lorg/apache/logging/log4j/Logger;	f_75786314		LOGGER
+	m	(Lnet/minecraft/unmapped/C_33220211;Lnet/minecraft/unmapped/C_79370641;Lnet/minecraft/unmapped/C_41861935;)V	m_27154889	loadAttributes	
 		p	0		p_0	
 		p	1		p_1	
 		p	2		p_2	
-	m	(Lnet/minecraft/unmapped/C_33220211;Lnet/minecraft/unmapped/C_79370641;)V	m_27154889		m_27154889
-		p	0			p_0
-		p	1			p_1
+	m	(Lnet/minecraft/unmapped/C_33220211;Lnet/minecraft/unmapped/C_79370641;)V	m_27154889		loadAttributes
+		p	0			map
+		p	1			tag
 c	net/minecraft/unmapped/C_83067593
 	f	Ljava/util/concurrent/atomic/AtomicInteger;	f_24954717		f_24954717
 	f	Lorg/apache/logging/log4j/Logger;	f_62325677		f_62325677
@@ -903,12 +903,12 @@ c	net/minecraft/unmapped/C_86148239
 	f	Lnet/minecraft/unmapped/C_41861935;	f_15074597	f_15074597	
 	f	Lorg/apache/logging/log4j/Logger;	f_15074597		f_15074597
 c	net/minecraft/unmapped/C_88095733
-	f	Lorg/apache/logging/log4j/Logger;	f_55606962		f_55606962
+	f	Lorg/apache/logging/log4j/Logger;	f_55606962		LOGGER
 	f	I	f_76550465		f_76550465
 	m	()I	m_31295338	m_31295338	
 	m	()I	m_58793202		m_58793202
-	m	(I)V	m_63913887		m_63913887
-		p	0			p_0
+	m	(I)V	m_63913887		releaseTextureId
+		p	0			id
 c	net/minecraft/unmapped/C_16883326
 	f	Lorg/apache/logging/log4j/Logger;	f_54160742		f_54160742
 	m	()V	<clinit>		<clinit>
@@ -933,7 +933,7 @@ c	net/minecraft/unmapped/C_88787574
 	m	()V	<clinit>		<clinit>
 c	net/minecraft/unmapped/C_91973820
 	f	Lorg/apache/logging/log4j/Logger;	f_32569073		f_32569073
-c	net/minecraft/unmapped/C_33141561		net/minecraft/unmapped/C_33141561
+c	net/minecraft/unmapped/C_33141561		net/minecraft/world/level/block/SandBlock
 	f	[Ljava/lang/String;	f_81441672		f_81441672
 	f	Lnet/minecraft/unmapped/C_02915043;	f_61026041		f_61026041
 	f	Lnet/minecraft/unmapped/C_02915043;	f_68524657		f_68524657
@@ -1117,7 +1117,7 @@ c	net/minecraft/unmapped/C_73034413	net/minecraft/world/level/tile/RepeaterTile	
 c	net/minecraft/unmapped/C_73452336	net/minecraft/world/level/tile/TileEntityTile	net/minecraft/world/level/block/BaseEntityBlock
 c	net/minecraft/unmapped/C_75648698	net/minecraft/world/level/tile/DispenserTile	net/minecraft/world/level/block/DispenserBlock
 c	net/minecraft/unmapped/C_75957563	net/minecraft/world/level/tile/BedTile	net/minecraft/world/level/block/BedBlock
-c	net/minecraft/unmapped/C_77418302	net/minecraft/world/level/tile/SandTile	net/minecraft/world/level/block/SandBlock
+c	net/minecraft/unmapped/C_77418302	net/minecraft/world/level/tile/SandTile	net/minecraft/world/level/block/FallingBlock
 c	net/minecraft/unmapped/C_80821451	net/minecraft/world/level/tile/CactusTile	net/minecraft/world/level/block/CactusBlock
 c	net/minecraft/unmapped/C_81592558	net/minecraft/world/level/tile/Tile	net/minecraft/world/level/block/Block
 c	net/minecraft/unmapped/C_82108633	net/minecraft/world/level/tile/NetherrackTile	net/minecraft/world/level/block/NetherrackBlock

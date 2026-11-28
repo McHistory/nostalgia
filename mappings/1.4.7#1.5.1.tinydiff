@@ -516,19 +516,19 @@ c	net/minecraft/unmapped/C_07874483
 	m	(Lnet/minecraft/unmapped/C_97491075;)V	m_79185607		m_79185607
 		p	1			p_1
 c	net/minecraft/unmapped/C_09140510
-	f	Lnet/minecraft/unmapped/C_74425583;	f_05279013		f_05279013
+	f	Lnet/minecraft/unmapped/C_74425583;	f_05279013		owner
 	m	(Lnet/minecraft/unmapped/C_64041439;DDD)V	<init>	<init>	
 		p	1		level	
 		p	2		x	
 		p	4		y	
 		p	6		z	
 	m	(Lnet/minecraft/unmapped/C_64041439;DDDLnet/minecraft/unmapped/C_74425583;)V	<init>		<init>
-		p	1			p_1
-		p	2			p_2
-		p	4			p_4
-		p	6			p_6
-		p	8			p_8
-	m	()Lnet/minecraft/unmapped/C_74425583;	m_40906337		m_40906337
+		p	1			level
+		p	2			x
+		p	4			y
+		p	6			z
+		p	8			owner
+	m	()Lnet/minecraft/unmapped/C_74425583;	m_40906337		getOwner
 c	net/minecraft/unmapped/C_09553359
 	m	(Lnet/minecraft/unmapped/C_88708284;Lnet/minecraft/unmapped/C_12356698;)Z	m_68100001		m_68100001
 		p	1			p_1
@@ -1123,7 +1123,7 @@ c	net/minecraft/unmapped/C_29639016
 c	net/minecraft/unmapped/C_30339133
 	f	I	f_90815573	f_90815573	
 c	net/minecraft/unmapped/C_32232284
-	f	Lnet/minecraft/unmapped/C_74425583;	f_37411277		f_37411277
+	f	Lnet/minecraft/unmapped/C_74425583;	f_37411277		crosshairPickMob
 	m	(Lnet/minecraft/unmapped/C_64041439;Lnet/minecraft/unmapped/C_82920792;Lnet/minecraft/unmapped/C_23014920;Lnet/minecraft/unmapped/C_74425583;Lnet/minecraft/unmapped/C_76792751;F)V	m_62512441	prepare	
 		p	1		level	
 		p	2		textureManager	
@@ -1132,15 +1132,15 @@ c	net/minecraft/unmapped/C_32232284
 		p	5		options	
 		p	6		a	
 	m	(Lnet/minecraft/unmapped/C_64041439;Lnet/minecraft/unmapped/C_82920792;Lnet/minecraft/unmapped/C_23014920;Lnet/minecraft/unmapped/C_74425583;Lnet/minecraft/unmapped/C_74425583;Lnet/minecraft/unmapped/C_76792751;F)V	m_62512441		prepare
-		p	1			p_1
-		p	2			p_2
-		p	3			p_3
-		p	4			p_4
-		p	5			p_5
-		p	6			p_6
-		p	7			p_7
-	m	(Lnet/minecraft/unmapped/C_97491075;)V	m_06007733		m_06007733
-		p	1			p_1
+		p	1			level
+		p	2			textures
+		p	3			font
+		p	4			player
+		p	5			crosshairPickMob
+		p	6			options
+		p	7			a
+	m	(Lnet/minecraft/unmapped/C_97491075;)V	m_06007733		registerTerrainTextures
+		p	1			iconRegister
 c	net/minecraft/unmapped/C_32290952
 	f	[Lnet/minecraft/unmapped/C_02915043;	f_93506600		f_93506600
 	m	(II)V	<init>	<init>	
@@ -1458,8 +1458,8 @@ c	net/minecraft/unmapped/C_40996800
 	m	(Lnet/minecraft/unmapped/C_40996800;)Z	m_92789396		m_92789396
 		p	1			p_1
 	m	()Z	m_90057437		m_90057437
-	m	()Lnet/minecraft/unmapped/C_73166169;	m_73078432		m_73078432
-	m	()Lnet/minecraft/unmapped/C_97595263;	m_00786958		m_00786958
+	m	()Lnet/minecraft/unmapped/C_73166169;	m_73078432		getScoreboard
+	m	()Lnet/minecraft/unmapped/C_97595263;	m_00786958		getTeam
 	m	()Ljava/lang/String;	m_33641726		m_33641726
 c	net/minecraft/unmapped/C_41051854	net/minecraft/server/LogConfigurator	
 	f	Ljava/util/logging/Logger;	f_73487981	LOGGER	
@@ -1511,7 +1511,7 @@ c	net/minecraft/unmapped/C_42042215$87668808		87668808
 c	net/minecraft/unmapped/C_42232651
 	f	Z	f_01494961		f_01494961
 	f	Ljava/util/UUID;	f_72306411		f_72306411
-	m	(Lnet/minecraft/unmapped/C_84651702;Lnet/minecraft/unmapped/C_81592558;III)F	m_46785666	m_46785666	
+	m	(Lnet/minecraft/unmapped/C_84651702;Lnet/minecraft/unmapped/C_81592558;III)F	m_46785666	getTileExplosionResistance	
 		p	1		p_1	
 		p	2		p_2	
 		p	3		p_3	
@@ -1521,22 +1521,22 @@ c	net/minecraft/unmapped/C_42232651
 		p	1			p_1
 	m	(Lnet/minecraft/unmapped/C_40996800;)Z	m_92789396		m_92789396
 		p	1			p_1
-	m	(Lnet/minecraft/unmapped/C_84651702;Lnet/minecraft/unmapped/C_64041439;IIILnet/minecraft/unmapped/C_81592558;)F	m_46785666		m_46785666
-		p	1			p_1
-		p	2			p_2
-		p	3			p_3
-		p	4			p_4
-		p	5			p_5
-		p	6			p_6
-	m	(Lnet/minecraft/unmapped/C_84651702;Lnet/minecraft/unmapped/C_64041439;IIIIF)Z	m_51763089		m_51763089
-		p	1			p_1
-		p	2			p_2
-		p	3			p_3
-		p	4			p_4
-		p	5			p_5
-		p	6			p_6
-		p	7			p_7
-	m	()Z	m_90057437		m_90057437
+	m	(Lnet/minecraft/unmapped/C_84651702;Lnet/minecraft/unmapped/C_64041439;IIILnet/minecraft/unmapped/C_81592558;)F	m_46785666		getTileExplosionResistance
+		p	1			explosion
+		p	2			level
+		p	3			x
+		p	4			y
+		p	5			z
+		p	6			tile
+	m	(Lnet/minecraft/unmapped/C_84651702;Lnet/minecraft/unmapped/C_64041439;IIIIF)Z	m_51763089		shouldTileExplode
+		p	1			explosion
+		p	2			level
+		p	3			x
+		p	4			y
+		p	5			z
+		p	6			id
+		p	7			power
+	m	()Z	m_90057437		isPushedByWater
 	m	()Ljava/lang/String;	m_33641726		getDisplayName
 c	net/minecraft/unmapped/C_42232651$86111009		86111009
 	f	Lnet/minecraft/unmapped/C_42232651;	f_43263918		f_43263918
@@ -1906,7 +1906,7 @@ c	net/minecraft/unmapped/C_53504297
 		p	3			p_3
 	m	()V	<clinit>		<clinit>
 c	net/minecraft/unmapped/C_53593123
-	m	(Lnet/minecraft/unmapped/C_97491075;)V	m_74706231		m_74706231
+	m	(Lnet/minecraft/unmapped/C_97491075;)V	m_74706231		registerTerrainTextures
 		p	1			p_1
 c	net/minecraft/unmapped/C_54686545	net/minecraft/client/renderer/ptexture/DynamicTexture	
 	f	[B	f_01015158	pixels	
@@ -2318,7 +2318,7 @@ c	net/minecraft/unmapped/C_64041439
 		p	1			x
 		p	2			y
 		p	3			z
-	m	(IIII)I	m_71825179		m_71825179
+	m	(IIII)I	m_71825179		getSignal
 		p	1			x
 		p	2			y
 		p	3			z
@@ -2334,6 +2334,7 @@ c	net/minecraft/unmapped/C_64041439
 		p	3			z
 		p	4			source
 	m	()Lnet/minecraft/unmapped/C_41861935;	m_40619783		m_40619783
+	m	(IIII)Z	m_44543878	getSignal	hasSignal
 c	net/minecraft/unmapped/C_64694414
 	f	I	f_90876178	headTex	
 	f	Lnet/minecraft/unmapped/C_02915043;	f_90876178		headTex
@@ -2670,7 +2671,7 @@ c	net/minecraft/unmapped/C_73452336
 		p	5			p_5
 		p	6			p_6
 c	net/minecraft/unmapped/C_74425583
-	f	Lnet/minecraft/unmapped/C_45710442;	f_93647283		f_93647283
+	f	Lnet/minecraft/unmapped/C_45710442;	f_93647283		combatTracker
 	m	(Lnet/minecraft/unmapped/C_88708284;I)I	m_75043345	getItemInHandIcon	
 		p	1		item	
 		p	2		layer	
@@ -2678,22 +2679,22 @@ c	net/minecraft/unmapped/C_74425583
 	m	(Lnet/minecraft/unmapped/C_88708284;I)Lnet/minecraft/unmapped/C_02915043;	m_75043345		getItemInHandIcon
 		p	1			p_1
 		p	2			p_2
-	m	()Lnet/minecraft/unmapped/C_74425583;	m_87713964		m_87713964
+	m	()Lnet/minecraft/unmapped/C_74425583;	m_87713964		getKillCredit
 	m	()Ljava/lang/String;	m_98997855		m_98997855
-	m	(Ljava/lang/String;)V	m_67386296		m_67386296
-		p	1			p_1
-	m	()Ljava/lang/String;	m_71561230		m_71561230
-	m	()Z	m_49895320		m_49895320
-	m	(Z)V	m_00168534		m_00168534
-		p	1			p_1
-	m	()Z	m_96425639		m_96425639
-	m	()Z	m_04672085		m_04672085
-	m	(IF)V	m_92419392		m_92419392
-		p	1			p_1
-		p	2			p_2
-	m	()Z	m_13206288		m_13206288
-	m	(Z)V	m_54796204		m_54796204
-		p	1			p_1
+	m	(Ljava/lang/String;)V	m_67386296		setCustomName
+		p	1			name
+	m	()Ljava/lang/String;	m_71561230		getCustomName
+	m	()Z	m_49895320		hasCustomName
+	m	(Z)V	m_00168534		setCustomNameVisible
+		p	1			visible
+	m	()Z	m_96425639		isCustomNameVisible
+	m	()Z	m_04672085		shouldShowName
+	m	(IF)V	m_92419392		setDropChance
+		p	1			slot
+		p	2			pct
+	m	()Z	m_13206288		canPickUpLoot
+	m	(Z)V	m_54796204		setCanPickUpLoot
+		p	1			canPickUpLoot
 c	net/minecraft/unmapped/C_74425583$04835300		04835300
 	f	Lnet/minecraft/unmapped/C_30281404;	f_23277809		f_23277809
 	f	Lnet/minecraft/unmapped/C_74425583;	f_28106781		f_28106781
@@ -3068,7 +3069,7 @@ c	net/minecraft/unmapped/C_81592558
 	m	(I)Lnet/minecraft/unmapped/C_02915043;	m_79262324		getTexture
 		p	1			face
 	m	(Lnet/minecraft/unmapped/C_64041439;)I	m_79518977		getTickDelay
-		p	1			p_1
+		p	1			level
 	m	(Lnet/minecraft/unmapped/C_64041439;IIILnet/minecraft/unmapped/C_84651702;)V	m_97808884		wasExploded
 		p	1			level
 		p	2			x
@@ -3154,7 +3155,7 @@ c	net/minecraft/unmapped/C_82920792
 	m	(Lnet/minecraft/unmapped/C_54686545;I)I	m_88974699	m_88974699	
 		p	1		p_1	
 		p	2		p_2	
-	m	(Ljava/lang/String;)V	m_69671809		m_69671809
+	m	(Ljava/lang/String;)V	m_69671809		bind
 		p	1			p_1
 	m	()V	m_88261711		m_88261711
 	m	(Ljava/awt/image/BufferedImage;IZZ)V	m_15620705		m_15620705
@@ -3241,7 +3242,7 @@ c	net/minecraft/unmapped/C_84615110
 		p	4			p_4
 		p	5			p_5
 c	net/minecraft/unmapped/C_84651702
-	m	()Lnet/minecraft/unmapped/C_74425583;	m_96336273		m_96336273
+	m	()Lnet/minecraft/unmapped/C_74425583;	m_96336273		getSourceMob
 c	net/minecraft/unmapped/C_84698437	net/minecraft/client/renderer/ptexture/FireTexture	
 	f	[F	f_11269966	current	
 	f	[F	f_40325418	next	
@@ -3938,15 +3939,15 @@ c	net/minecraft/unmapped/C_76946627
 c	net/minecraft/unmapped/C_83334639
 	f	Lnet/minecraft/unmapped/C_83334639;	f_94578277	explosion	
 	f	Lnet/minecraft/unmapped/C_83334639;	f_76177405	f_76177405	
-	f	Z	f_03788825		f_03788825
+	f	Z	f_03788825		isExplosion
 	m	(Lnet/minecraft/unmapped/C_40996800;)Ljava/lang/String;	m_78861518	getLocalizedDeathMessage	
 		p	1		player	
-	m	(Lnet/minecraft/unmapped/C_84651702;)Lnet/minecraft/unmapped/C_83334639;	m_12431243		m_12431243
-		p	0			p_0
-	m	()Z	m_67833252		m_67833252
-	m	()Lnet/minecraft/unmapped/C_83334639;	m_46897188		m_46897188
+	m	(Lnet/minecraft/unmapped/C_84651702;)Lnet/minecraft/unmapped/C_83334639;	m_12431243		explosion
+		p	0			explosion
+	m	()Z	m_67833252		isExplosion
+	m	()Lnet/minecraft/unmapped/C_83334639;	m_46897188		setExplosion
 	m	(Lnet/minecraft/unmapped/C_74425583;)Ljava/lang/String;	m_78861518		getLocalizedDeathMessage
-		p	1			p_1
+		p	1			player
 c	net/minecraft/unmapped/C_83953890
 	m	(Lnet/minecraft/unmapped/C_40996800;)Ljava/lang/String;	m_78861518	m_78861518	
 		p	1		p_1	
@@ -4264,15 +4265,15 @@ c	net/minecraft/unmapped/C_50604430
 	m	(Lnet/minecraft/unmapped/C_97491075;)V	m_79185607		m_79185607
 		p	1			p_1
 c	net/minecraft/unmapped/C_95198707
-	f	F	f_32142457		f_32142457
-	f	F	f_09345900		f_09345900
-	m	(Z)V	m_29284126		m_29284126
-		p	1			p_1
+	f	F	f_32142457		registeredBBWidth
+	f	F	f_09345900		registeredBBHeight
+	m	(Z)V	m_29284126		updateSize
+		p	1			isBaby
 	m	(FF)V	m_99917968		m_99917968
 		p	1			p_1
 		p	2			p_2
-	m	(F)V	m_68014883		m_68014883
-		p	1			p_1
+	m	(F)V	m_68014883		internalSetSize
+		p	1			scale
 c	net/minecraft/unmapped/C_72517745
 	f	[Ljava/lang/String;	f_20748666		f_20748666
 	f	[Lnet/minecraft/unmapped/C_02915043;	f_53270447		f_53270447
@@ -4662,8 +4663,8 @@ c	net/minecraft/unmapped/C_30819416$50220959
 		p	1			p_1
 		p	2			p_2
 c	net/minecraft/unmapped/C_39639623
-	m	(I)Z	m_86760594		m_86760594
-		p	1			p_1
+	m	(I)Z	m_86760594		isNoJumpTile
+		p	1			tile
 c	net/minecraft/unmapped/C_41649100
 	f	[Ljava/lang/String;	f_58766579		f_58766579
 	f	[Lnet/minecraft/unmapped/C_02915043;	f_27140209		f_27140209
@@ -5188,26 +5189,26 @@ c	net/minecraft/unmapped/C_07932245		net/minecraft/unmapped/C_07932245
 		p	1			p_1
 	m	()Z	m_52134606		m_52134606
 	m	()V	<clinit>		<clinit>
-c	net/minecraft/unmapped/C_07990307		net/minecraft/unmapped/C_07990307
-	f	Lnet/minecraft/unmapped/C_83334639;	f_16261496		f_16261496
-	f	I	f_59637614		f_59637614
-	f	I	f_18010079		f_18010079
-	f	I	f_64368205		f_64368205
-	f	Ljava/lang/String;	f_90260518		f_90260518
-	f	F	f_77442472		f_77442472
+c	net/minecraft/unmapped/C_07990307		net/minecraft/world/damagesource/CombatEntry
+	f	Lnet/minecraft/unmapped/C_83334639;	f_16261496		source
+	f	I	f_59637614		time
+	f	I	f_18010079		damage
+	f	I	f_64368205		health
+	f	Ljava/lang/String;	f_90260518		location
+	f	F	f_77442472		fallDistance
 	m	(Lnet/minecraft/unmapped/C_83334639;IIILjava/lang/String;F)V	<init>		<init>
-		p	1			p_1
-		p	2			p_2
-		p	3			p_3
-		p	4			p_4
-		p	5			p_5
-		p	6			p_6
-	m	()Lnet/minecraft/unmapped/C_83334639;	m_08530013		m_08530013
-	m	()I	m_56835850		m_56835850
-	m	()Z	m_09617730		m_09617730
-	m	()Ljava/lang/String;	m_97632575		m_97632575
-	m	()Ljava/lang/String;	m_87202710		m_87202710
-	m	()F	m_68497333		m_68497333
+		p	1			source
+		p	2			time
+		p	3			health
+		p	4			damage
+		p	5			location
+		p	6			fallDistance
+	m	()Lnet/minecraft/unmapped/C_83334639;	m_08530013		getSource
+	m	()I	m_56835850		getDamage
+	m	()Z	m_09617730		isCombatRelated
+	m	()Ljava/lang/String;	m_97632575		getLocation
+	m	()Ljava/lang/String;	m_87202710		getAttackerName
+	m	()F	m_68497333		getFallDistance
 c	net/minecraft/unmapped/C_10790543		net/minecraft/world/FlippedIcon
 	f	Lnet/minecraft/unmapped/C_02915043;	f_73140923		base
 	f	Z	f_16499232		horizontal
@@ -5928,19 +5929,19 @@ c	net/minecraft/unmapped/C_42798054		net/minecraft/unmapped/C_42798054
 		p	3			p_3
 		p	4			p_4
 		p	5			p_5
-c	net/minecraft/unmapped/C_45093357		net/minecraft/unmapped/C_45093357
-	f	Ljava/lang/String;	f_61641241		f_61641241
+c	net/minecraft/unmapped/C_45093357		net/minecraft/world/level/tile/BasePressurePlateTile
+	f	Ljava/lang/String;	f_61641241		texture
 	m	(ILjava/lang/String;Lnet/minecraft/unmapped/C_89604096;)V	<init>		<init>
-		p	1			p_1
-		p	2			p_2
-		p	3			p_3
+		p	1			id
+		p	2			tex
+		p	3			material
 	m	(Lnet/minecraft/unmapped/C_46108969;III)V	m_98737217		m_98737217
 		p	1			p_1
 		p	2			p_2
 		p	3			p_3
 		p	4			p_4
-	m	(I)V	m_40715274		m_40715274
-		p	1			p_1
+	m	(I)V	m_40715274		updateShape
+		p	1			data
 	m	(Lnet/minecraft/unmapped/C_64041439;)I	m_79518977		m_79518977
 		p	1			p_1
 	m	(Lnet/minecraft/unmapped/C_64041439;III)Lnet/minecraft/unmapped/C_82690114;	m_03092609		m_03092609
@@ -5984,10 +5985,10 @@ c	net/minecraft/unmapped/C_45093357		net/minecraft/unmapped/C_45093357
 		p	3			p_3
 		p	4			p_4
 		p	5			p_5
-	m	(III)Lnet/minecraft/unmapped/C_82690114;	m_59294274		m_59294274
-		p	1			p_1
-		p	2			p_2
-		p	3			p_3
+	m	(III)Lnet/minecraft/unmapped/C_82690114;	m_59294274		getSensitiveAABB
+		p	1			x
+		p	2			y
+		p	3			z
 	m	(Lnet/minecraft/unmapped/C_64041439;IIIII)V	m_13356966		m_13356966
 		p	1			p_1
 		p	2			p_2
@@ -6015,38 +6016,38 @@ c	net/minecraft/unmapped/C_45093357		net/minecraft/unmapped/C_45093357
 	m	()Z	m_12904302		m_12904302
 	m	()V	m_25081207		m_25081207
 	m	()I	m_11009977		m_11009977
-	m	(Lnet/minecraft/unmapped/C_64041439;III)I	m_13451983		m_13451983
-		p	1			p_1
-		p	2			p_2
-		p	3			p_3
-		p	4			p_4
-	m	(I)I	m_01327770		m_01327770
-		p	1			p_1
-	m	(I)I	m_12207463		m_12207463
-		p	1			p_1
+	m	(Lnet/minecraft/unmapped/C_64041439;III)I	m_13451983		getSignalStrength
+		p	1			level
+		p	2			x
+		p	3			y
+		p	4			z
+	m	(I)I	m_01327770		getSignalForData
+		p	1			data
+	m	(I)I	m_12207463		getDataForSignal
+		p	1			signal
 	m	(Lnet/minecraft/unmapped/C_97491075;)V	m_79185607		m_79185607
 		p	1			p_1
-c	net/minecraft/unmapped/C_45710442		net/minecraft/unmapped/C_45710442
-	f	Ljava/util/List;	f_96944275		f_96944275
-	f	Lnet/minecraft/unmapped/C_74425583;	f_59412149		f_59412149
-	f	I	f_89605258		f_89605258
-	f	Z	f_82294693		f_82294693
-	f	Z	f_53218039		f_53218039
-	f	Ljava/lang/String;	f_85667224		f_85667224
+c	net/minecraft/unmapped/C_45710442		net/minecraft/world/damagesource/CombatTracker
+	f	Ljava/util/List;	f_96944275		entries
+	f	Lnet/minecraft/unmapped/C_74425583;	f_59412149		mob
+	f	I	f_89605258		lastDamageTime
+	f	Z	f_82294693		inCombat
+	f	Z	f_53218039		takingDamage
+	f	Ljava/lang/String;	f_85667224		nextLocation
 	m	(Lnet/minecraft/unmapped/C_74425583;)V	<init>		<init>
-		p	1			p_1
-	m	()V	m_52940681		m_52940681
-	m	(Lnet/minecraft/unmapped/C_83334639;II)V	m_44509645		m_44509645
-		p	1			p_1
-		p	2			p_2
-		p	3			p_3
-	m	()Ljava/lang/String;	m_95915562		m_95915562
-	m	()Lnet/minecraft/unmapped/C_74425583;	m_79154432		m_79154432
-	m	()Lnet/minecraft/unmapped/C_07990307;	m_52600979		m_52600979
-	m	(Lnet/minecraft/unmapped/C_07990307;)Ljava/lang/String;	m_04641506		m_04641506
-		p	1			p_1
-	m	()V	m_94191342		m_94191342
-	m	()V	m_03109847		m_03109847
+		p	1			mob
+	m	()V	m_52940681		prepareForDamage
+	m	(Lnet/minecraft/unmapped/C_83334639;II)V	m_44509645		recordDamage
+		p	1			source
+		p	2			health
+		p	3			damage
+	m	()Ljava/lang/String;	m_95915562		getDeathMessage
+	m	()Lnet/minecraft/unmapped/C_74425583;	m_79154432		getKiller
+	m	()Lnet/minecraft/unmapped/C_07990307;	m_52600979		getMostSignificantFall
+	m	(Lnet/minecraft/unmapped/C_07990307;)Ljava/lang/String;	m_04641506		getFallLocation
+		p	1			entry
+	m	()V	m_94191342		resetPreparedStatus
+	m	()V	m_03109847		recheckStatus
 c	net/minecraft/unmapped/C_47594435		net/minecraft/unmapped/C_47594435
 	f	J	f_76228434		f_76228434
 	f	I	f_56181901		f_56181901
@@ -6181,8 +6182,8 @@ c	net/minecraft/unmapped/C_52072554		net/minecraft/unmapped/C_52072554
 		p	1			p_1
 	m	()Lnet/minecraft/unmapped/C_79370641;	m_34127952		m_34127952
 	m	()Lnet/minecraft/unmapped/C_79370641;	m_42362842		m_42362842
-c	net/minecraft/unmapped/C_52359403		net/minecraft/unmapped/C_52359403
-	f	I	f_49682300		f_49682300
+c	net/minecraft/unmapped/C_52359403		net/minecraft/client/renderer/texture/AbstractTexture
+	f	I	f_49682300		id
 	f	I	f_15940296		f_15940296
 	f	I	f_63857437		f_63857437
 	f	I	f_20134671		f_20134671
@@ -7391,23 +7392,23 @@ c	net/minecraft/unmapped/C_82846635$69703554		69703554
 	m	()I	m_67274711		m_67274711
 	m	(Lnet/minecraft/unmapped/C_99795455$C_03740442;)V	m_30855718		m_30855718
 		p	1			p_1
-c	net/minecraft/unmapped/C_83717615		net/minecraft/unmapped/C_83717615
+c	net/minecraft/unmapped/C_83717615		net/minecraft/client/renderer/texture/TextureAtlas
 	f	I	f_70211395		f_70211395
 	f	Ljava/lang/String;	f_09135784		f_09135784
-	f	Ljava/lang/String;	f_83810208		f_83810208
+	f	Ljava/lang/String;	f_83810208		path
 	f	Ljava/lang/String;	f_78030118		f_78030118
-	f	Ljava/util/HashMap;	f_25351237		f_25351237
+	f	Ljava/util/HashMap;	f_25351237		texturesByName
 	f	Ljava/awt/image/BufferedImage;	f_47896387		f_47896387
-	f	Lnet/minecraft/unmapped/C_74688326;	f_89272262		f_89272262
+	f	Lnet/minecraft/unmapped/C_74688326;	f_89272262		missingTextureSprite
 	f	Lnet/minecraft/unmapped/C_52359403;	f_92723603		f_92723603
-	f	Ljava/util/List;	f_44740875		f_44740875
-	f	Ljava/util/Map;	f_24984935		f_24984935
+	f	Ljava/util/List;	f_44740875		animatedTextures
+	f	Ljava/util/Map;	f_24984935		texturesToRegister
 	m	(ILjava/lang/String;Ljava/lang/String;Ljava/awt/image/BufferedImage;)V	<init>		<init>
 		p	1			p_1
 		p	2			p_2
 		p	3			p_3
 		p	4			p_4
-	m	()V	m_46857130		m_46857130
+	m	()V	m_46857130		stitch
 	m	()V	m_59972066		m_59972066
 	m	()Lnet/minecraft/unmapped/C_52359403;	m_84284276		m_84284276
 	m	(Ljava/lang/String;)Lnet/minecraft/unmapped/C_02915043;	m_75854831		m_75854831
