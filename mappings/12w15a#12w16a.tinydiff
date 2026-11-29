@@ -46,10 +46,10 @@ c	net/minecraft/unmapped/C_16154270
 	m	(Ljava/lang/String;)V	<init>		<init>
 		p	1			p_1
 c	net/minecraft/unmapped/C_16178213
-	m	(IIZ)I	m_60754282		m_60754282
-		p	1			p_1
-		p	2			p_2
-		p	3			p_3
+	m	(IIZ)I	m_60754282		getWordPosition
+		p	1			dir
+		p	2			from
+		p	3			stripSpaces
 c	net/minecraft/unmapped/C_17889813
 	m	(IIII)Z	m_32022932	chunkInRange	
 		p	1		x0	
@@ -70,12 +70,13 @@ c	net/minecraft/unmapped/C_21700931
 		p	2			p_2
 		p	3			p_3
 		p	4			p_4
-c	net/minecraft/unmapped/C_23078083
+c	net/minecraft/unmapped/C_23078083	net/minecraft/server/ConsoleInputSource	net/minecraft/commands/CommandSender
+	c	TODO: Figure out when this class name changed to CommandSender	
 	m	(Ljava/lang/String;)Z	m_13406572		m_13406572
 		p	1			p_1
-	m	(Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;	m_92303761		m_92303761
-		p	1			p_1
-		p	2			p_2
+	m	(Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;	m_92303761		localize
+		p	1			str
+		p	2			args
 c	net/minecraft/unmapped/C_29639016
 	m	()I	m_46770073	getMaxRange	
 	m	(Ljava/lang/String;Ljava/lang/String;)V	m_78269937	sendMessage	
@@ -105,7 +106,7 @@ c	net/minecraft/unmapped/C_34267874
 		p	6			p_6
 c	net/minecraft/unmapped/C_40996800
 	m	(I)V	m_51816941		setGameMode
-		p	1			p_1
+		p	1			mode
 	m	()Ljava/lang/String;	m_64276922		m_64276922
 	m	()Lnet/minecraft/unmapped/C_16154270;	m_35975712		getLanguage
 	m	(Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;	m_92303761		m_92303761
@@ -117,7 +118,7 @@ c	net/minecraft/unmapped/C_43588014
 		p	1			p_1
 		p	2			p_2
 c	net/minecraft/unmapped/C_47884049
-	f	Z	f_21883685		f_21883685
+	f	Z	f_21883685		isFull
 	m	(I)V	<init>	<init>	
 		p	1		p_1	
 	m	(IZ)V	<init>		<init>
@@ -182,15 +183,16 @@ c	net/minecraft/unmapped/C_63704535
 	m	([Ljava/lang/String;)V	m_61836526		m_61836526
 		p	1			p_1
 c	net/minecraft/unmapped/C_64041439
-	f	[Lnet/minecraft/unmapped/C_90287053;	f_27471400		f_27471400
+	f	[Lnet/minecraft/unmapped/C_90287053;	f_27471400		RANDOM_BONUS_ITEMS
 	m	()V	m_94503539	setInitialSpawn	
 	m	(Lnet/minecraft/unmapped/C_06007608;)V	m_94503539		setInitialSpawn
-		p	1			p_1
-	m	()V	m_63850864		m_63850864
+		c		Sets the initial spawn, created this method so we could do a special\nlocation for the demo version.
+		p	1			settings
+	m	()V	m_63850864		generateBonusItemsNearSpawn
 	m	()V	<clinit>		<clinit>
 c	net/minecraft/unmapped/C_64676926
-	f	Z	f_51814374		f_51814374
-	m	()Z	m_51405140		m_51405140
+	f	Z	f_51814374		allowCommands
+	m	()Z	m_51405140		getAllowCommands
 c	net/minecraft/unmapped/C_67629120
 	m	(Lnet/minecraft/unmapped/C_64041439;III)I	m_43056668		m_43056668
 		p	1			p_1
@@ -238,11 +240,11 @@ c	net/minecraft/unmapped/C_88014908
 	m	(Lnet/minecraft/unmapped/C_24802826;)V	m_29074489		m_29074489
 		p	1			p_1
 c	net/minecraft/unmapped/C_90716798
-	f	Z	f_84030781		f_84030781
-	f	Z	f_23198659		f_23198659
-	f	Z	f_94364941		f_94364941
-	f	Lnet/minecraft/unmapped/C_85125467;	f_76143062		f_76143062
-	f	Lnet/minecraft/unmapped/C_85125467;	f_50224027		f_50224027
+	f	Z	f_84030781		commandsChanged
+	f	Z	f_23198659		bonusItems
+	f	Z	f_94364941		hardCore
+	f	Lnet/minecraft/unmapped/C_85125467;	f_76143062		bonusItemsButton
+	f	Lnet/minecraft/unmapped/C_85125467;	f_50224027		commandsButton
 c	net/minecraft/unmapped/C_95462098
 	m	(IILnet/minecraft/unmapped/C_16154270;)V	m_84270798		m_84270798
 		p	1			p_1
@@ -264,11 +266,11 @@ c	net/minecraft/unmapped/C_99660737
 	m	(Lnet/minecraft/unmapped/C_10517052;)V	m_31742468		m_31742468
 		p	1			p_1
 c	net/minecraft/unmapped/C_06007608
-	f	Z	f_42637968		f_42637968
-	f	Z	f_47270854		f_47270854
-	m	()Lnet/minecraft/unmapped/C_06007608;	m_47639778		m_47639778
-	m	()Lnet/minecraft/unmapped/C_06007608;	m_53339308		m_53339308
-	m	()Z	m_68403737		m_68403737
+	f	Z	f_42637968		allowCommands
+	f	Z	f_47270854		startingBonusItems
+	m	()Lnet/minecraft/unmapped/C_06007608;	m_47639778		enableStartingBonusItems
+	m	()Lnet/minecraft/unmapped/C_06007608;	m_53339308		enableSinglePlayerCommands
+	m	()Z	m_68403737		hasStartingBonusItems
 c	net/minecraft/unmapped/C_70699216
 c	net/minecraft/unmapped/C_70699216$C_31437606
 	m	(I)Lnet/minecraft/unmapped/C_88708284;	m_36051996		m_36051996
@@ -299,12 +301,12 @@ c	net/minecraft/unmapped/C_91946665
 		p	1		string	
 	m	(Ljava/lang/String;)V	m_07045980		m_07045980
 		p	1			p_1
-c	net/minecraft/unmapped/C_01039069		net/minecraft/commands/common/InvalidNumberException
+c	net/minecraft/unmapped/C_01039069		net/minecraft/commands/exceptions/InvalidNumberException
 	m	()V	<init>		<init>
 	m	(Ljava/lang/String;[Ljava/lang/Object;)V	<init>		<init>
 		p	1			p_1
 		p	2			p_2
-c	net/minecraft/unmapped/C_01091443		net/minecraft/unmapped/C_01091443
+c	net/minecraft/unmapped/C_01091443		net/minecraft/commands/common/GiveItemCommand
 	m	()V	<init>		<init>
 	m	()Ljava/lang/String;	m_72533879		m_72533879
 	m	(Lnet/minecraft/unmapped/C_23078083;[Ljava/lang/String;)V	m_57379810		m_57379810
@@ -313,15 +315,15 @@ c	net/minecraft/unmapped/C_01091443		net/minecraft/unmapped/C_01091443
 	m	(Lnet/minecraft/unmapped/C_23078083;[Ljava/lang/String;)Ljava/util/List;	m_74370043		m_74370043
 		p	1			p_1
 		p	2			p_2
-	m	(Ljava/lang/String;)Lnet/minecraft/unmapped/C_40996800;	m_81139228		m_81139228
-		p	1			p_1
-	m	()[Ljava/lang/String;	m_62635269		m_62635269
+	m	(Ljava/lang/String;)Lnet/minecraft/unmapped/C_40996800;	m_81139228		getPlayer
+		p	1			name
+	m	()[Ljava/lang/String;	m_62635269		getPlayerNames
 c	net/minecraft/unmapped/C_02777445		net/minecraft/util/StringUtil
 	m	()V	<init>		<init>
 	m	(I)Ljava/lang/String;	m_68893132		formatTickDuration
 		p	0			ticks
 c	net/minecraft/unmapped/C_04091279		net/minecraft/commands/BaseCommand
-	f	Lnet/minecraft/unmapped/C_61644694;	f_16331593		f_16331593
+	f	Lnet/minecraft/unmapped/C_61644694;	f_16331593		logger
 	m	()V	<init>		<init>
 	m	()Ljava/util/List;	m_19041456		m_19041456
 	m	(Lnet/minecraft/unmapped/C_23078083;)Z	m_52842527		m_52842527
@@ -332,17 +334,17 @@ c	net/minecraft/unmapped/C_04091279		net/minecraft/commands/BaseCommand
 	m	(Lnet/minecraft/unmapped/C_23078083;Ljava/lang/String;)I	m_44446064		readInt
 		p	0			source
 		p	1			input
-	m	(Lnet/minecraft/unmapped/C_23078083;Ljava/lang/String;I)I	m_69646919		m_69646919
-		p	0			p_0
-		p	1			p_1
-		p	2			p_2
+	m	(Lnet/minecraft/unmapped/C_23078083;Ljava/lang/String;I)I	m_69646919		convertArgToInt
+		p	0			source
+		p	1			input
+		p	2			min
 	m	(Lnet/minecraft/unmapped/C_23078083;Ljava/lang/String;II)I	m_61076836		readInt
 		p	0			source
 		p	1			input
 		p	2			min
 		p	3			max
-	m	(Lnet/minecraft/unmapped/C_23078083;)Lnet/minecraft/unmapped/C_40996800;	m_76589835		m_76589835
-		p	0			p_0
+	m	(Lnet/minecraft/unmapped/C_23078083;)Lnet/minecraft/unmapped/C_40996800;	m_76589835		convertSourceToPlayer
+		p	0			source
 	m	([Ljava/lang/String;I)Ljava/lang/String;	m_00780686		m_00780686
 		p	0			p_0
 		p	1			p_1
@@ -351,18 +353,18 @@ c	net/minecraft/unmapped/C_04091279		net/minecraft/commands/BaseCommand
 	m	(Ljava/lang/String;Ljava/lang/String;)Z	m_04151853		m_04151853
 		p	0			p_0
 		p	1			p_1
-	m	([Ljava/lang/String;[Ljava/lang/String;)Ljava/util/List;	m_19774958		m_19774958
-		p	0			p_0
-		p	1			p_1
+	m	([Ljava/lang/String;[Ljava/lang/String;)Ljava/util/List;	m_19774958		matchArguments
+		p	0			args
+		p	1			options
 	m	([Ljava/lang/String;Ljava/lang/Iterable;)Ljava/util/List;	m_46845050		m_46845050
 		p	0			p_0
 		p	1			p_1
 	m	(Lnet/minecraft/unmapped/C_23078083;Ljava/lang/String;[Ljava/lang/Object;)V	m_30150955		logAdminAction
-		p	0			p_0
-		p	1			p_1
-		p	2			p_2
-	m	(Lnet/minecraft/unmapped/C_61644694;)V	m_32579854		m_32579854
-		p	0			p_0
+		p	0			soure
+		p	1			message
+		p	2			args
+	m	(Lnet/minecraft/unmapped/C_61644694;)V	m_32579854		setLogger
+		p	0			logger
 	m	()V	<clinit>		<clinit>
 c	net/minecraft/unmapped/C_10517052		net/minecraft/unmapped/C_10517052
 	f	Ljava/lang/String;	f_61009736		f_61009736
@@ -428,7 +430,7 @@ c	net/minecraft/unmapped/C_13126506		net/minecraft/unmapped/C_13126506
 c	net/minecraft/unmapped/C_17028355		net/minecraft/unmapped/C_17028355
 	m	()V	<init>		<init>
 	m	()V	m_79925459		m_79925459
-c	net/minecraft/unmapped/C_19130941		net/minecraft/unmapped/C_19130941
+c	net/minecraft/unmapped/C_19130941		net/minecraft/server/commands/ServerToggleDownfallCommand
 	m	()V	<init>		<init>
 	m	()V	m_79925459		m_79925459
 c	net/minecraft/unmapped/C_22707063		net/minecraft/unmapped/C_22707063
@@ -470,11 +472,11 @@ c	net/minecraft/unmapped/C_30413339		net/minecraft/unmapped/C_30413339
 		p	1			p_1
 		p	2			p_2
 c	net/minecraft/unmapped/C_33664827		net/minecraft/commands/exceptions/CommandException
-	f	[Ljava/lang/Object;	f_59607024		f_59607024
+	f	[Ljava/lang/Object;	f_59607024		args
 	m	(Ljava/lang/String;[Ljava/lang/Object;)V	<init>		<init>
-		p	1			p_1
-		p	2			p_2
-	m	()[Ljava/lang/Object;	m_23878813		m_23878813
+		p	1			message
+		p	2			args
+	m	()[Ljava/lang/Object;	m_23878813		getArgs
 c	net/minecraft/unmapped/C_33924249		net/minecraft/unmapped/C_33924249
 	m	()V	<init>		<init>
 	m	()Ljava/lang/String;	m_72533879		m_72533879
@@ -484,7 +486,7 @@ c	net/minecraft/unmapped/C_33924249		net/minecraft/unmapped/C_33924249
 	m	(Lnet/minecraft/unmapped/C_23078083;[Ljava/lang/String;)Ljava/util/List;	m_74370043		m_74370043
 		p	1			p_1
 		p	2			p_2
-c	net/minecraft/unmapped/C_35574595		net/minecraft/unmapped/C_35574595
+c	net/minecraft/unmapped/C_35574595		net/minecraft/commands/exceptions/UsageException
 	m	()V	<init>		<init>
 	m	(Ljava/lang/String;[Ljava/lang/Object;)V	<init>		<init>
 		p	1			p_1
@@ -498,7 +500,7 @@ c	net/minecraft/unmapped/C_36030107		net/minecraft/server/level/DemoLevel
 		p	1			p_1
 		p	2			p_2
 	m	()V	<clinit>		<clinit>
-c	net/minecraft/unmapped/C_37213883		net/minecraft/unmapped/C_37213883
+c	net/minecraft/unmapped/C_37213883		net/minecraft/server/commands/MeCommand
 	m	()V	<init>		<init>
 	m	()Ljava/lang/String;	m_72533879		m_72533879
 	m	(Lnet/minecraft/unmapped/C_23078083;[Ljava/lang/String;)V	m_57379810		m_57379810
@@ -512,19 +514,19 @@ c	net/minecraft/unmapped/C_37310141		net/minecraft/unmapped/C_37310141
 	m	(Ljava/lang/String;)Lnet/minecraft/unmapped/C_40996800;	m_97803764		m_97803764
 		p	1			p_1
 	m	()[Ljava/lang/String;	m_29199840		m_29199840
-c	net/minecraft/unmapped/C_42077662		net/minecraft/unmapped/C_42077662
+c	net/minecraft/unmapped/C_42077662		net/minecraft/commands/common/ToggleDownfallCommand
 	m	()V	<init>		<init>
 	m	()Ljava/lang/String;	m_72533879		m_72533879
 	m	(Lnet/minecraft/unmapped/C_23078083;[Ljava/lang/String;)V	m_57379810		m_57379810
 		p	1			p_1
 		p	2			p_2
-	m	()V	m_79925459		m_79925459
+	m	()V	m_79925459		toggleDownfall
 c	net/minecraft/unmapped/C_50335931		net/minecraft/unmapped/C_50335931
 	m	()V	<init>		<init>
 	m	(Ljava/lang/String;)Lnet/minecraft/unmapped/C_40996800;	m_81139228		m_81139228
 		p	1			p_1
 	m	()[Ljava/lang/String;	m_62635269		m_62635269
-c	net/minecraft/unmapped/C_51916021		net/minecraft/unmapped/C_51916021
+c	net/minecraft/unmapped/C_51916021		net/minecraft/commands/common/TimeCommand
 	m	()V	<init>		<init>
 	m	()Ljava/lang/String;	m_72533879		m_72533879
 	m	(Lnet/minecraft/unmapped/C_23078083;[Ljava/lang/String;)V	m_57379810		m_57379810
@@ -533,12 +535,12 @@ c	net/minecraft/unmapped/C_51916021		net/minecraft/unmapped/C_51916021
 	m	(Lnet/minecraft/unmapped/C_23078083;[Ljava/lang/String;)Ljava/util/List;	m_74370043		m_74370043
 		p	1			p_1
 		p	2			p_2
-	m	(Lnet/minecraft/unmapped/C_23078083;I)V	m_02674709		m_02674709
-		p	1			p_1
-		p	2			p_2
-	m	(Lnet/minecraft/unmapped/C_23078083;I)V	m_57187866		m_57187866
-		p	1			p_1
-		p	2			p_2
+	m	(Lnet/minecraft/unmapped/C_23078083;I)V	m_02674709		doSetTime
+		p	1			source
+		p	2			value
+	m	(Lnet/minecraft/unmapped/C_23078083;I)V	m_57187866		doAddTime
+		p	1			source
+		p	2			value
 c	net/minecraft/unmapped/C_52015920		net/minecraft/unmapped/C_52015920
 	f	Ljava/util/regex/Pattern;	f_16156179		f_16156179
 	m	()V	<init>		<init>
@@ -570,33 +572,33 @@ c	net/minecraft/unmapped/C_53421322		net/minecraft/commands/Command
 		p	2			args
 	m	(Lnet/minecraft/unmapped/C_23078083;)Z	m_52842527		m_52842527
 		p	1			p_1
-	m	(Lnet/minecraft/unmapped/C_23078083;[Ljava/lang/String;)Ljava/util/List;	m_74370043		m_74370043
-		p	1			p_1
-		p	2			p_2
-c	net/minecraft/unmapped/C_54345382		net/minecraft/unmapped/C_54345382
-	f	Ljava/util/Map;	f_32542720		f_32542720
+	m	(Lnet/minecraft/unmapped/C_23078083;[Ljava/lang/String;)Ljava/util/List;	m_74370043		matchArguments
+		p	1			source
+		p	2			args
+c	net/minecraft/unmapped/C_54345382		net/minecraft/commands/CommandDispatcher
+	f	Ljava/util/Map;	f_32542720		commandsByName
 	m	()V	<init>		<init>
 	m	(Lnet/minecraft/unmapped/C_23078083;Ljava/lang/String;)V	m_64252524		m_64252524
 		p	1			p_1
 		p	2			p_2
-	m	(Lnet/minecraft/unmapped/C_53421322;)Lnet/minecraft/unmapped/C_53421322;	m_91511083		m_91511083
-		p	1			p_1
+	m	(Lnet/minecraft/unmapped/C_53421322;)Lnet/minecraft/unmapped/C_53421322;	m_91511083		addCommand
+		p	1			command
 	m	([Ljava/lang/String;)[Ljava/lang/String;	m_70222078		m_70222078
 		p	0			p_0
 	m	(Lnet/minecraft/unmapped/C_23078083;Ljava/lang/String;)Ljava/util/List;	m_86425775		m_86425775
 		p	1			p_1
 		p	2			p_2
-c	net/minecraft/unmapped/C_55781718		net/minecraft/unmapped/C_55781718
+c	net/minecraft/unmapped/C_55781718		net/minecraft/server/commands/ServerCommandDispatcher
 	m	()V	<init>		<init>
 	m	(Lnet/minecraft/unmapped/C_23078083;Ljava/lang/String;[Ljava/lang/Object;)V	m_06110685		m_06110685
 		p	1			p_1
 		p	2			p_2
 		p	3			p_3
-c	net/minecraft/unmapped/C_61644694		net/minecraft/unmapped/C_61644694
-	m	(Lnet/minecraft/unmapped/C_23078083;Ljava/lang/String;[Ljava/lang/Object;)V	m_06110685		m_06110685
-		p	1			p_1
-		p	2			p_2
-		p	3			p_3
+c	net/minecraft/unmapped/C_61644694		net/minecraft/commands/AdminLogCommand
+	m	(Lnet/minecraft/unmapped/C_23078083;Ljava/lang/String;[Ljava/lang/Object;)V	m_06110685		logAdminCommand
+		p	1			source
+		p	2			message
+		p	3			args
 c	net/minecraft/unmapped/C_62652272		net/minecraft/unmapped/C_62652272
 	m	()V	<init>		<init>
 	m	(Lnet/minecraft/unmapped/C_23078083;I)V	m_02674709		m_02674709
@@ -605,7 +607,7 @@ c	net/minecraft/unmapped/C_62652272		net/minecraft/unmapped/C_62652272
 	m	(Lnet/minecraft/unmapped/C_23078083;I)V	m_57187866		m_57187866
 		p	1			p_1
 		p	2			p_2
-c	net/minecraft/unmapped/C_63254213		net/minecraft/unmapped/C_63254213
+c	net/minecraft/unmapped/C_63254213		net/minecraft/client/gui/screen/DemoIntroScreen
 	m	()V	<init>		<init>
 	m	()V	m_41805697		m_41805697
 	m	(Lnet/minecraft/unmapped/C_85125467;)V	m_30778170		m_30778170
@@ -616,11 +618,11 @@ c	net/minecraft/unmapped/C_63254213		net/minecraft/unmapped/C_63254213
 		p	1			p_1
 		p	2			p_2
 		p	3			p_3
-c	net/minecraft/unmapped/C_63603420		net/minecraft/unmapped/C_63603420
-	f	Z	f_84822538		f_84822538
-	f	Z	f_85240106		f_85240106
-	f	I	f_17769973		f_17769973
-	f	I	f_43366513		f_43366513
+c	net/minecraft/unmapped/C_63603420		net/minecraft/client/gamemode/DemoMode
+	f	Z	f_84822538		displayedIntro
+	f	Z	f_85240106		demoHasEnded
+	f	I	f_17769973		demoEndedReminder
+	f	I	f_43366513		gameModeTicks
 	m	(Lnet/minecraft/client/Minecraft;)V	<init>		<init>
 		p	1			p_1
 	m	()V	m_79752542		m_79752542
@@ -682,12 +684,12 @@ c	net/minecraft/unmapped/C_77775076		net/minecraft/unmapped/C_77775076
 	m	(Ljava/lang/String;)Lnet/minecraft/unmapped/C_40996800;	m_97803764		m_97803764
 		p	1			p_1
 	m	()[Ljava/lang/String;	m_29199840		m_29199840
-c	net/minecraft/unmapped/C_78611173		net/minecraft/unmapped/C_78611173
-	f	[Lnet/minecraft/unmapped/C_90287053;	f_78341307		f_78341307
-	f	I	f_87125661		f_87125661
+c	net/minecraft/unmapped/C_78611173		net/minecraft/world/level/levelgen/feature/BonusChestFeature
+	f	[Lnet/minecraft/unmapped/C_90287053;	f_78341307		treasureList
+	f	I	f_87125661		numRolls
 	m	([Lnet/minecraft/unmapped/C_90287053;I)V	<init>		<init>
-		p	1			p_1
-		p	2			p_2
+		p	1			treasureList
+		p	2			numRolls
 	m	(Lnet/minecraft/unmapped/C_64041439;Ljava/util/Random;III)Z	m_85015587		m_85015587
 		p	1			p_1
 		p	2			p_2
@@ -741,20 +743,20 @@ c	net/minecraft/unmapped/C_94006342		net/minecraft/commands/exceptions/PlayerNot
 	m	(Ljava/lang/String;[Ljava/lang/Object;)V	<init>		<init>
 		p	1			p_1
 		p	2			p_2
-c	net/minecraft/unmapped/C_97141733		net/minecraft/unmapped/C_97141733
+c	net/minecraft/unmapped/C_97141733		net/minecraft/commands/common/GameModeCommand
 	m	()V	<init>		<init>
 	m	()Ljava/lang/String;	m_72533879		m_72533879
 	m	(Lnet/minecraft/unmapped/C_23078083;[Ljava/lang/String;)V	m_57379810		m_57379810
 		p	1			p_1
 		p	2			p_2
-	m	(Lnet/minecraft/unmapped/C_23078083;Ljava/lang/String;)I	m_90946745		m_90946745
-		p	1			p_1
-		p	2			p_2
+	m	(Lnet/minecraft/unmapped/C_23078083;Ljava/lang/String;)I	m_90946745		getModeForString
+		p	1			source
+		p	2			name
 	m	(Lnet/minecraft/unmapped/C_23078083;[Ljava/lang/String;)Ljava/util/List;	m_74370043		m_74370043
 		p	1			p_1
 		p	2			p_2
-	m	(Ljava/lang/String;)Lnet/minecraft/unmapped/C_40996800;	m_97803764		m_97803764
-		p	1			p_1
+	m	(Ljava/lang/String;)Lnet/minecraft/unmapped/C_40996800;	m_97803764		convertToPlayer
+		p	1			name
 	m	()[Ljava/lang/String;	m_29199840		m_29199840
 c	net/minecraft/unmapped/C_97519386		net/minecraft/unmapped/C_97519386
 	m	()V	<init>		<init>
@@ -762,7 +764,7 @@ c	net/minecraft/unmapped/C_97519386		net/minecraft/unmapped/C_97519386
 	m	(Lnet/minecraft/unmapped/C_23078083;[Ljava/lang/String;)V	m_57379810		m_57379810
 		p	1			p_1
 		p	2			p_2
-c	net/minecraft/unmapped/C_98917863		net/minecraft/unmapped/C_98917863
+c	net/minecraft/unmapped/C_98917863		net/minecraft/commands/PardonPlayerCommand
 	m	()V	<init>		<init>
 	m	()Ljava/lang/String;	m_72533879		m_72533879
 	m	(Lnet/minecraft/unmapped/C_23078083;[Ljava/lang/String;)V	m_57379810		m_57379810
@@ -777,7 +779,7 @@ c	net/minecraft/unmapped/C_99294985		net/minecraft/unmapped/C_99294985
 	m	(Lnet/minecraft/unmapped/C_23078083;[Ljava/lang/String;)V	m_57379810		m_57379810
 		p	1			p_1
 		p	2			p_2
-c	net/minecraft/unmapped/C_99932858		net/minecraft/unmapped/C_99932858
+c	net/minecraft/unmapped/C_99932858		net/minecraft/client/commands/ClientCommandDispatcher
 	m	()V	<init>		<init>
 	m	(Lnet/minecraft/unmapped/C_23078083;Ljava/lang/String;[Ljava/lang/Object;)V	m_06110685		m_06110685
 		p	1			p_1

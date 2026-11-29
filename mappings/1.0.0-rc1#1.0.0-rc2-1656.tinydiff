@@ -369,8 +369,8 @@ c	net/minecraft/unmapped/C_49356631
 c	net/minecraft/server/MinecraftServer		net/minecraft/server/MinecraftServer
 	f	Ljava/util/logging/Logger;	f_56424970		logger
 	f	Ljava/util/HashMap;	f_61501184		ironTimers
-	f	Ljava/lang/String;	f_91999448		f_91999448
-	f	I	f_84704653		f_84704653
+	f	Ljava/lang/String;	f_91999448		localIp
+	f	I	f_84704653		port
 	f	Lnet/minecraft/unmapped/C_37790612;	f_18767880		connection
 	f	Lnet/minecraft/unmapped/C_68604032;	f_42116803		settings
 	f	[Lnet/minecraft/unmapped/C_70668269;	f_58488472		levels
@@ -391,8 +391,8 @@ c	net/minecraft/server/MinecraftServer		net/minecraft/server/MinecraftServer
 	f	Z	f_96266090		allowPvp
 	f	Z	f_36343076		allowFlight
 	f	Ljava/lang/String;	f_51545159		motd
-	f	Lnet/minecraft/unmapped/C_47272505;	f_99277272		f_99277272
-	f	Lnet/minecraft/unmapped/C_08301761;	f_61194514		f_61194514
+	f	Lnet/minecraft/unmapped/C_47272505;	f_99277272		queryThreadGs4
+	f	Lnet/minecraft/unmapped/C_08301761;	f_61194514		rconThread
 	m	()V	<init>		<init>
 	m	()Z	m_25762730		initServer
 	m	(Lnet/minecraft/unmapped/C_98861173;Ljava/lang/String;J)V	m_93447105		ensureLevelConversion
@@ -755,15 +755,15 @@ c	net/minecraft/unmapped/C_29639016		net/minecraft/server/PlayerList
 		p	1			packet
 		p	2			dimension
 	m	()Ljava/lang/String;	m_89137571		getPlayerNames
-	m	()[Ljava/lang/String;	m_28695205		m_28695205
+	m	()[Ljava/lang/String;	m_28695205		getPlayerNamesArray
 	m	(Ljava/lang/String;)V	m_42023880		ban
 		p	1			username
 	m	(Ljava/lang/String;)V	m_57604970		pardon
 		p	1			username
 	m	()V	m_09420220		loadBanList
 	m	()V	m_18290420		saveBanList
-	m	()Ljava/util/Set;	m_74375556		m_74375556
-	m	()Ljava/util/Set;	m_90601486		m_90601486
+	m	()Ljava/util/Set;	m_74375556		getBans
+	m	()Ljava/util/Set;	m_90601486		getIpBans
 	m	(Ljava/lang/String;)V	m_99279965		ipBan
 		p	1			username
 	m	(Ljava/lang/String;)V	m_58423028		pardonIpBan

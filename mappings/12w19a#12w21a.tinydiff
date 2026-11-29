@@ -8,8 +8,8 @@ c	net/minecraft/server/MinecraftServer
 	f	Lnet/minecraft/unmapped/C_37790612;	f_18767880	connection	
 	f	Lnet/minecraft/unmapped/C_68604032;	f_42116803	settings	
 	f	Ljava/util/List;	f_80304238	consoleInput	
-	f	Lnet/minecraft/unmapped/C_47272505;	f_99277272	f_99277272	
-	f	Lnet/minecraft/unmapped/C_08301761;	f_61194514	f_61194514	
+	f	Lnet/minecraft/unmapped/C_47272505;	f_99277272	queryThreadGs4	
+	f	Lnet/minecraft/unmapped/C_08301761;	f_61194514	rconThread	
 	f	Z	f_93324251		f_93324251
 	m	(Ljava/lang/String;Lnet/minecraft/unmapped/C_23078083;)V	m_31543462	handleConsoleInput	
 		p	1		msg	
@@ -178,8 +178,8 @@ c	net/minecraft/unmapped/C_29639016
 	m	()V	m_10647750	saveOps	
 	m	()V	m_22383139	loadWhiteList	
 	m	()V	m_54710272	saveWhiteList	
-	m	()Ljava/util/Set;	m_74375556	m_74375556	
-	m	()Ljava/util/Set;	m_90601486	m_90601486	
+	m	()Ljava/util/Set;	m_74375556	getBans	
+	m	()Ljava/util/Set;	m_90601486	getIpBans	
 	m	(Lnet/minecraft/unmapped/C_62989604;Lnet/minecraft/unmapped/C_49202226;)V	m_36881326		m_36881326
 		p	1			p_1
 		p	2			p_2
@@ -188,8 +188,8 @@ c	net/minecraft/unmapped/C_29639016
 		p	2			p_2
 	m	(Ljava/lang/String;)Lnet/minecraft/unmapped/C_49202226;	m_95227126		getPlayerForLogin
 		p	1			p_1
-	m	()Lnet/minecraft/unmapped/C_43194647;	m_74375556		m_74375556
-	m	()Lnet/minecraft/unmapped/C_43194647;	m_90601486		m_90601486
+	m	()Lnet/minecraft/unmapped/C_43194647;	m_74375556		getBans
+	m	()Lnet/minecraft/unmapped/C_43194647;	m_90601486		getIpBans
 	m	()Lnet/minecraft/server/MinecraftServer;	m_63868747		getServer
 c	net/minecraft/unmapped/C_34413895
 	m	()Lnet/minecraft/unmapped/C_40735137;	m_22794655	m_22794655	
@@ -349,17 +349,17 @@ c	net/minecraft/unmapped/C_73452336
 c	net/minecraft/unmapped/C_75648698
 	m	()Lnet/minecraft/unmapped/C_40735137;	m_22794655	m_22794655	
 	m	(Lnet/minecraft/unmapped/C_64041439;Lnet/minecraft/unmapped/C_88708284;Ljava/util/Random;IIIIIDDD)Z	m_93166768	dispense	
-		p	0		p_0	
-		p	1		p_1	
-		p	2		p_2	
-		p	3		p_3	
-		p	4		p_4	
-		p	5		p_5	
-		p	6		p_6	
-		p	7		p_7	
-		p	8		p_8	
-		p	10		p_10	
-		p	12		p_12	
+		p	0		level	
+		p	1		item	
+		p	2		random	
+		p	3		x	
+		p	4		y	
+		p	5		z	
+		p	6		xa	
+		p	7		za	
+		p	8		xd	
+		p	10		yd	
+		p	12		zd	
 	m	(Lnet/minecraft/unmapped/C_64041439;)Lnet/minecraft/unmapped/C_40735137;	m_22794655		m_22794655
 		p	1			p_1
 	m	(Lnet/minecraft/unmapped/C_64041439;Lnet/minecraft/unmapped/C_88708284;Ljava/util/Random;IIIDDD)V	m_10227061		dispenseItem
@@ -392,12 +392,12 @@ c	net/minecraft/unmapped/C_81592558
 	f	Lnet/minecraft/unmapped/C_81592558;	f_55972213		emeraldOre
 	f	Lnet/minecraft/unmapped/C_81592558;	f_48728425		enderChest
 	m	(Lnet/minecraft/unmapped/C_64041439;IIILnet/minecraft/unmapped/C_82690114;Ljava/util/List;)V	m_64404227	addAABBs	
-		p	1		p_1	
-		p	2		p_2	
-		p	3		p_3	
-		p	4		p_4	
-		p	5		p_5	
-		p	6		p_6	
+		p	1		level	
+		p	2		x	
+		p	3		y	
+		p	4		z	
+		p	5		box	
+		p	6		boxes	
 	m	(Lnet/minecraft/unmapped/C_64041439;IIILnet/minecraft/unmapped/C_82690114;Ljava/util/List;Lnet/minecraft/unmapped/C_42232651;)V	m_64404227		addAABBs
 		p	1			level
 		p	2			x

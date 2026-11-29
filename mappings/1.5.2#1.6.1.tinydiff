@@ -740,10 +740,10 @@ c	net/minecraft/unmapped/C_23014920
 	f	[Lnet/minecraft/unmapped/C_22168528;	f_84445522		f_84445522
 	f	Lnet/minecraft/unmapped/C_22168528;	f_17758444		f_17758444
 	m	(Lnet/minecraft/unmapped/C_76792751;Ljava/lang/String;Lnet/minecraft/unmapped/C_82920792;Z)V	<init>	<init>	
-		p	1		p_1	
-		p	2		p_2	
-		p	3		p_3	
-		p	4		p_4	
+		p	1		options	
+		p	2		name	
+		p	3		textures	
+		p	4		enforceUnicode	
 	m	()V	<init>	<init>	
 	m	(Ljava/lang/String;)V	m_48284401	m_48284401	
 		p	1		p_1	
@@ -759,9 +759,9 @@ c	net/minecraft/unmapped/C_23014920
 c	net/minecraft/unmapped/C_23078083
 	m	(Ljava/lang/String;)V	m_28323918	info	
 		p	1		string	
-	m	(Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;	m_92303761	m_92303761	
-		p	1		p_1	
-		p	2		p_2	
+	m	(Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;	m_92303761	localize	
+		p	1		str	
+		p	2		args	
 	m	(Lnet/minecraft/unmapped/C_95231345;)V	m_28323918		info
 		p	1			p_1
 	m	()Lnet/minecraft/unmapped/C_64041439;	m_05260561		getCommandSenderWorld
@@ -2632,13 +2632,13 @@ c	net/minecraft/unmapped/C_74530968	net/minecraft/client/skins/TexturePack
 	m	(Ljava/lang/String;)Ljava/io/InputStream;	m_26802260	getResource	
 		p	1		name	
 	m	(Lnet/minecraft/unmapped/C_82920792;)V	m_24818446	unload	
-		p	1		p_1	
+		p	1		textures	
 	m	(Lnet/minecraft/unmapped/C_82920792;)V	m_87664186	bindTexture	
-		p	1		p_1	
-	m	()Ljava/lang/String;	m_20487777	m_20487777	
-	m	()Ljava/lang/String;	m_99211823	m_99211823	
-	m	()Ljava/lang/String;	m_46970122	m_46970122	
-	m	()Ljava/lang/String;	m_22029174	m_22029174	
+		p	1		textures	
+	m	()Ljava/lang/String;	m_20487777	getId	
+	m	()Ljava/lang/String;	m_99211823	getName	
+	m	()Ljava/lang/String;	m_46970122	getDesc1	
+	m	()Ljava/lang/String;	m_22029174	getDesc2	
 	m	(Ljava/lang/String;Z)Ljava/io/InputStream;	m_87018197	m_87018197	
 		p	1		p_1	
 		p	2		p_2	
@@ -4741,19 +4741,19 @@ c	net/minecraft/unmapped/C_08317554$65391538	65391538
 		p	5		p_5	
 		p	6		p_6	
 	m	()V	run	run	
-c	net/minecraft/unmapped/C_64880518	net/minecraft/unmapped/C_64880518	
-	f	Ljava/lang/String;	f_19349031	f_19349031	
-	f	Ljava/lang/String;	f_82240300	f_82240300	
-	f	Ljava/io/File;	f_31848434	f_31848434	
-	f	Ljava/lang/String;	f_75185612	f_75185612	
-	f	Ljava/lang/String;	f_92156192	f_92156192	
-	f	Ljava/awt/image/BufferedImage;	f_82963818	f_82963818	
-	f	I	f_61911551	f_61911551	
+c	net/minecraft/unmapped/C_64880518	net/minecraft/client/skins/AbstractTexturePack	
+	f	Ljava/lang/String;	f_19349031	id	
+	f	Ljava/lang/String;	f_82240300	name	
+	f	Ljava/io/File;	f_31848434	file	
+	f	Ljava/lang/String;	f_75185612	desc1	
+	f	Ljava/lang/String;	f_92156192	desc2	
+	f	Ljava/awt/image/BufferedImage;	f_82963818	iconImage	
+	f	I	f_61911551	textureId	
 	f	Lnet/minecraft/unmapped/C_74530968;	f_33793938	f_33793938	
-	m	(Ljava/lang/String;)Ljava/lang/String;	m_01104351	m_01104351	
-		p	0		p_0	
-	m	()V	m_48707358	m_48707358	
-	m	()V	m_85811081	m_85811081	
+	m	(Ljava/lang/String;)Ljava/lang/String;	m_01104351	trim	
+		p	0		line	
+	m	()V	m_48707358	loadIcon	
+	m	()V	m_85811081	loadDescription	
 	m	(Lnet/minecraft/unmapped/C_82920792;)V	m_24818446	m_24818446	
 		p	1		p_1	
 	m	(Lnet/minecraft/unmapped/C_82920792;)V	m_87664186	m_87664186	

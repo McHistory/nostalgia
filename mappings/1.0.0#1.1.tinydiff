@@ -1,6 +1,6 @@
 tiny	2	0
 c	net/minecraft/unmapped/C_04694721
-	f	Lnet/minecraft/unmapped/C_61837504;	f_89744843		f_89744843
+	f	Lnet/minecraft/unmapped/C_61837504;	f_89744843		levelType
 	m	(BBJII)V	<init>	<init>	
 		p	1		dimension	
 		p	2		difficulty	
@@ -38,51 +38,52 @@ c	net/minecraft/unmapped/C_16154270
 		p	0			code
 c	net/minecraft/unmapped/C_23014920
 	f	Ljava/nio/IntBuffer;	f_61050673	ib	
-	f	[B	f_90606761		f_90606761
-	f	[I	f_23436033		f_23436033
-	f	[I	f_85537185		f_85537185
-	f	Lnet/minecraft/unmapped/C_82920792;	f_62601189		f_62601189
-	f	F	f_60959653		f_60959653
-	f	F	f_85565820		f_85565820
-	f	Z	f_37600056		f_37600056
-	f	Z	f_05537463		f_05537463
+	f	[B	f_90606761		unicodeWidth
+	f	[I	f_23436033		unicodeTexID
+	f	[I	f_85537185		colors
+	f	Lnet/minecraft/unmapped/C_82920792;	f_62601189		textures
+	f	F	f_60959653		xPos
+	f	F	f_85565820		yPos
+	f	Z	f_37600056		enforceUnicodeSheet
+	f	Z	f_05537463		bidirectional
 	m	(Lnet/minecraft/unmapped/C_76792751;Ljava/lang/String;Lnet/minecraft/unmapped/C_82920792;)V	<init>	<init>	
 		p	1		options	
 		p	2		name	
 		p	3		textures	
 	m	(Lnet/minecraft/unmapped/C_76792751;Ljava/lang/String;Lnet/minecraft/unmapped/C_82920792;Z)V	<init>		<init>
+		p	1			options
+		p	2			name
+		p	3			textures
+		p	4			enforceUnicode
+	m	(I)V	m_01059879		renderCharacter
 		p	1			p_1
-		p	2			p_2
-		p	3			p_3
-		p	4			p_4
-	m	(I)V	m_01059879		m_01059879
+	m	(I)V	m_04042876		loadUnicodePage
+		p	1			page
+	m	(C)V	m_02598855		renderUnicodeCharacter
 		p	1			p_1
-	m	(I)V	m_04042876		m_04042876
-		p	1			p_1
-	m	(C)V	m_02598855		m_02598855
-		p	1			p_1
-	m	(Ljava/lang/String;)Ljava/lang/String;	m_00181024		m_00181024
-		p	1			p_1
-	m	(Ljava/lang/String;Z)V	m_55974978		m_55974978
-		p	1			p_1
-		p	2			p_2
-	m	(Ljava/lang/String;IIII)V	m_61311723		m_61311723
-		p	1			p_1
-		p	2			p_2
-		p	3			p_3
-		p	4			p_4
-		p	5			p_5
-	m	(Ljava/lang/String;IIIIZ)V	m_52334671		m_52334671
-		p	1			p_1
-		p	2			p_2
-		p	3			p_3
-		p	4			p_4
-		p	5			p_5
-		p	6			p_6
+	m	(Ljava/lang/String;)Ljava/lang/String;	m_00181024		reorderBidi
+		c		Reorders the string according to bidirectional levels. A bit expensive at\nthe moment.
+		p	1			str
+	m	(Ljava/lang/String;Z)V	m_55974978		draw
+		p	1			str
+		p	2			dropShadow
+	m	(Ljava/lang/String;IIII)V	m_61311723		drawInternal
+		p	1			str
+		p	2			x
+		p	3			y
+		p	4			w
+		p	5			color
+	m	(Ljava/lang/String;IIIIZ)V	m_52334671		drawInternal
+		p	1			str
+		p	2			x
+		p	3			y
+		p	4			w
+		p	5			color
+		p	6			dropShadow
 	m	(Z)V	m_00844622		setEnforceUnicodeSheet
-		p	1			p_1
+		p	1			enforceUnicodeSheet
 	m	(Z)V	m_44969130		setBidirectional
-		p	1			p_1
+		p	1			bidirectional
 c	net/minecraft/unmapped/C_28105876
 	f	Lnet/minecraft/unmapped/C_28105876;	f_18485609		beaches
 	f	Lnet/minecraft/unmapped/C_28105876;	f_42202662		desertHills
@@ -288,7 +289,7 @@ c	net/minecraft/unmapped/C_90532916
 	m	()Z	m_11759607		hasBedrockFog
 	m	()D	m_67233816		getClearColorScale
 c	net/minecraft/unmapped/C_90716798
-	f	I	f_44149367		f_44149367
+	f	I	f_44149367		levelTypeIndex
 c	net/minecraft/unmapped/C_95265987
 	m	()Z	m_97725632		m_97725632
 c	net/minecraft/unmapped/C_98888256
@@ -405,18 +406,18 @@ c	net/minecraft/unmapped/C_67330289
 		p	1			p_1
 		p	2			p_2
 c	net/minecraft/server/MinecraftServer
-	f	Z	f_35631178		f_35631178
+	f	Z	f_35631178		npcs
 	m	(Lnet/minecraft/unmapped/C_98861173;Ljava/lang/String;J)V	m_93447105	ensureLevelConversion	
 		p	1		levelSource	
 		p	2		levelName	
 		p	3		seed	
 	m	(Lnet/minecraft/unmapped/C_98861173;Ljava/lang/String;JLnet/minecraft/unmapped/C_61837504;)V	m_93447105		ensureLevelConversion
-		p	1			p_1
-		p	2			p_2
+		p	1			storageSource
+		p	2			name
 		p	3			p_3
 		p	5			p_5
 c	net/minecraft/unmapped/C_27018031
-	m	()V	m_85726111		m_85726111
+	m	()V	m_85726111		dropAll
 	m	()Ljava/lang/String;	m_76774170		m_76774170
 c	net/minecraft/unmapped/C_49202226
 	m	(FFZZFF)V	m_39897004	setPlayerInput	

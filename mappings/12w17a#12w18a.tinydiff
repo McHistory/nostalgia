@@ -96,8 +96,8 @@ c	net/minecraft/server/MinecraftServer
 	f	Ljava/lang/String;	f_16104899		f_16104899
 	m	()V	<init>	<init>	
 	m	(Lnet/minecraft/unmapped/C_98861173;Ljava/lang/String;JLnet/minecraft/unmapped/C_61837504;)V	m_93447105	ensureLevelConversion	
-		p	1		p_1	
-		p	2		p_2	
+		p	1		storageSource	
+		p	2		name	
 		p	3		p_3	
 		p	5		p_5	
 	m	(Ljava/io/File;)V	<init>		<init>
@@ -311,7 +311,7 @@ c	net/minecraft/unmapped/C_29639016
 		p	2		y	
 		p	3		z	
 		p	4		dimension	
-	m	()V	m_75656860	m_75656860	
+	m	()V	m_75656860	snoop	
 	m	(I)I	m_46770073	getMaxRange	
 		p	1		p_1	
 	m	(I)I	m_76591142	m_76591142	
@@ -645,7 +645,7 @@ c	net/minecraft/unmapped/C_64041439
 	f	J	f_87231778	sessionId	
 	f	Z	f_69186620	isNew	
 	f	Z	f_34832067	allPlayersSleeping	
-	f	[Lnet/minecraft/unmapped/C_90287053;	f_27471400	f_27471400	
+	f	[Lnet/minecraft/unmapped/C_90287053;	f_27471400	RANDOM_BONUS_ITEMS	
 	m	(Lnet/minecraft/unmapped/C_64041439;Lnet/minecraft/unmapped/C_90532916;)V	<init>	<init>	
 		p	1		level	
 		p	2		dimension	
@@ -686,8 +686,10 @@ c	net/minecraft/unmapped/C_64041439
 		p	1		x	
 		p	3		z	
 		p	5		maxDist	
-	m	()V	m_63850864	m_63850864	
+	m	()V	m_63850864	generateBonusItemsNearSpawn	
 	m	()V	<clinit>	<clinit>	
+	m	(Lnet/minecraft/unmapped/C_06007608;)V	m_94503539	setInitialSpawn	initializeLevel
+		c	Sets the initial spawn, created this method so we could do a special\nlocation for the demo version.	
 c	net/minecraft/unmapped/C_64104387
 	m	()Ljava/lang/String;	m_16191493		m_16191493
 c	net/minecraft/unmapped/C_64676926
@@ -699,7 +701,7 @@ c	net/minecraft/unmapped/C_64676926
 	m	(Lnet/minecraft/unmapped/C_40996800;)Lnet/minecraft/unmapped/C_74087615;	m_19289848		saveWithPlayers
 		p	1			p_1
 	m	()Z	m_46388813		m_46388813
-	m	(Z)V	m_64496837		m_64496837
+	m	(Z)V	m_64496837		setInitialized
 		p	1			p_1
 c	net/minecraft/unmapped/C_68019318
 	m	(Lnet/minecraft/unmapped/C_64676926;Ljava/util/List;)V	m_92317641	m_92317641	
@@ -716,7 +718,7 @@ c	net/minecraft/unmapped/C_70668269
 	f	Ljava/util/Set;	f_58474458		tickNextTickSet
 	f	Ljava/util/TreeSet;	f_02328743		tickNextTickList
 	f	Z	f_29079672		allPlayersSleeping
-	f	[Lnet/minecraft/unmapped/C_90287053;	f_62204853		f_62204853
+	f	[Lnet/minecraft/unmapped/C_90287053;	f_62204853		RANDOM_BONUS_ITEMS
 	m	()V	m_77531466		m_77531466
 	m	(Lnet/minecraft/unmapped/C_70943525;III)Lnet/minecraft/unmapped/C_28105876$C_74918097;	m_20870270		getRandomMobSpawnAt
 		p	1			mobCategory
@@ -746,9 +748,10 @@ c	net/minecraft/unmapped/C_70668269
 	m	(Lnet/minecraft/unmapped/C_14917579;Z)Ljava/util/List;	m_89416657		m_89416657
 		p	1			p_1
 		p	2			p_2
-	m	(Lnet/minecraft/unmapped/C_06007608;)V	m_21866916		m_21866916
-		p	1			p_1
-	m	()V	m_90037050		m_90037050
+	m	(Lnet/minecraft/unmapped/C_06007608;)V	m_21866916		setInitialSpawn
+		c		Sets the initial spawn, created this method so we could do a special\nlocation for the demo version.
+		p	1			levelSettings
+	m	()V	m_90037050		generateBonusItemsNearSpawn
 	m	()Lnet/minecraft/unmapped/C_93816630;	m_68873436		getDimensionSpecificSpawn
 	m	(ZLnet/minecraft/unmapped/C_71803183;)V	m_53693471		save
 		p	1			force
@@ -1177,7 +1180,7 @@ c	net/minecraft/unmapped/C_10517052
 c	net/minecraft/unmapped/C_17028355	net/minecraft/unmapped/C_17028355	
 	m	()V	<init>	<init>	
 	m	()V	m_79925459	m_79925459	
-c	net/minecraft/unmapped/C_19130941	net/minecraft/unmapped/C_19130941	
+c	net/minecraft/unmapped/C_19130941	net/minecraft/server/commands/ServerToggleDownfallCommand	
 	m	()V	<init>	<init>	
 	m	()V	m_79925459	m_79925459	
 c	net/minecraft/unmapped/C_24811292	net/minecraft/unmapped/C_24811292	
@@ -1215,11 +1218,11 @@ c	net/minecraft/unmapped/C_62652272	net/minecraft/unmapped/C_62652272
 	m	(Lnet/minecraft/unmapped/C_23078083;I)V	m_57187866	m_57187866	
 		p	1		p_1	
 		p	2		p_2	
-c	net/minecraft/unmapped/C_63603420	net/minecraft/unmapped/C_63603420	
-	f	Z	f_84822538	f_84822538	
-	f	Z	f_85240106	f_85240106	
-	f	I	f_17769973	f_17769973	
-	f	I	f_43366513	f_43366513	
+c	net/minecraft/unmapped/C_63603420	net/minecraft/client/gamemode/DemoMode	
+	f	Z	f_84822538	displayedIntro	
+	f	Z	f_85240106	demoHasEnded	
+	f	I	f_17769973	demoEndedReminder	
+	f	I	f_43366513	gameModeTicks	
 	m	(Lnet/minecraft/client/Minecraft;)V	<init>	<init>	
 		p	1		p_1	
 	m	()V	m_79752542	m_79752542	
@@ -1284,7 +1287,7 @@ c	net/minecraft/unmapped/C_91936732	net/minecraft/unmapped/C_91936732
 	m	(Lnet/minecraft/unmapped/C_23078083;I)V	m_57187866	m_57187866	
 		p	1		p_1	
 		p	2		p_2	
-c	net/minecraft/unmapped/C_99932858	net/minecraft/unmapped/C_99932858	
+c	net/minecraft/unmapped/C_99932858	net/minecraft/client/commands/ClientCommandDispatcher	
 	m	()V	<init>	<init>	
 	m	(Lnet/minecraft/unmapped/C_23078083;Ljava/lang/String;[Ljava/lang/Object;)V	m_06110685	m_06110685	
 		p	1		p_1	
@@ -1295,9 +1298,9 @@ c	net/minecraft/unmapped/C_43342078	net/minecraft/unmapped/C_43342078
 	m	(Lnet/minecraft/unmapped/C_23078083;)Ljava/util/List;	m_11157707	m_11157707	
 		p	1		p_1	
 c	net/minecraft/unmapped/C_51094326
-	m	(Ljava/lang/String;)V	m_62375094	m_62375094	
-		p	1		p_1	
-	m	(Ljava/lang/String;[Ljava/lang/Object;)V	m_62375094		m_62375094
+	m	(Ljava/lang/String;)V	m_62375094	addTranslatedMessage	
+		p	1		message	
+	m	(Ljava/lang/String;[Ljava/lang/Object;)V	m_62375094		addTranslatedMessage
 		p	1			p_1
 		p	2			p_2
 c	net/minecraft/unmapped/C_52942202	net/minecraft/unmapped/C_52942202	

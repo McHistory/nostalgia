@@ -1,6 +1,6 @@
 tiny	2	0
 c	net/minecraft/server/MinecraftServer
-	f	I	f_12648096		f_12648096
+	f	I	f_12648096		maxBuildHeight
 	f	J	f_92671290		f_92671290
 	f	J	f_00521368		f_00521368
 	f	J	f_89740505		f_89740505
@@ -50,16 +50,16 @@ c	net/minecraft/unmapped/C_04694721
 		p	6		p_6	
 		p	7		p_7	
 	m	(IBLnet/minecraft/unmapped/C_61837504;II)V	<init>		<init>
-		p	1			p_1
-		p	2			p_2
-		p	3			p_3
-		p	4			p_4
-		p	5			p_5
+		p	1			dimension
+		p	2			difficulty
+		p	3			levelType
+		p	4			mapHeight
+		p	5			playerGameType
 c	net/minecraft/unmapped/C_04787565
 	m	(Ljava/lang/String;Ljava/lang/String;I)V	<init>		<init>
-		p	1			p_1
-		p	2			p_2
-		p	3			p_3
+		p	1			userName
+		p	2			ip
+		p	3			port
 c	net/minecraft/unmapped/C_05042406
 	m	(Lnet/minecraft/unmapped/C_46108969;III)Z	m_93785535		m_93785535
 		p	1			p_1
@@ -851,7 +851,7 @@ c	net/minecraft/unmapped/C_77279411
 	m	(C)Z	m_55381474		isAllowedChatCharacter
 		p	0			ch
 c	net/minecraft/unmapped/C_77505663
-	f	I	f_40826259		f_40826259
+	f	I	f_40826259		yHeadRotp
 c	net/minecraft/unmapped/C_78776045
 	f	B	f_69919240		yHeadRot
 c	net/minecraft/unmapped/C_81592558
@@ -1024,8 +1024,8 @@ c	net/minecraft/unmapped/C_92964787$47732632		47732632
 	m	(Lnet/minecraft/unmapped/C_92964787;)V	<init>		<init>
 		p	1			p_1
 	m	(Ljava/io/File;Ljava/lang/String;)Z	accept		accept
-		p	1			p_1
-		p	2			p_2
+		p	1			file
+		p	2			name
 c	net/minecraft/unmapped/C_93318205
 	m	(Lnet/minecraft/unmapped/C_64041439;[BII)V	<init>	<init>	
 		p	1		p_1	
@@ -1514,16 +1514,16 @@ c	net/minecraft/unmapped/C_01827895		net/minecraft/network/packet/TileEntityData
 	f	I	f_68982383		y
 	f	I	f_91823214		z
 	f	I	f_21431771		type
-	f	I	f_18602289		f_18602289
+	f	I	f_18602289		entityId
 	f	I	f_44710400		f_44710400
 	f	I	f_93786025		f_93786025
 	m	()V	<init>		<init>
 	m	(IIIII)V	<init>		<init>
-		p	1			p_1
-		p	2			p_2
-		p	3			p_3
-		p	4			p_4
-		p	5			p_5
+		p	1			x
+		p	2			y
+		p	3			z
+		p	4			type
+		p	5			entityId
 	m	(Ljava/io/DataInputStream;)V	m_13296744		m_13296744
 		p	1			p_1
 	m	(Ljava/io/DataOutputStream;)V	m_17566769		m_17566769
@@ -2055,7 +2055,7 @@ c	net/minecraft/unmapped/C_54284556		net/minecraft/world/entity/ai/village/Villa
 	f	Ljava/util/List;	f_77574131		villages
 	f	I	f_88376515		tick
 	m	(Lnet/minecraft/unmapped/C_64041439;)V	<init>		<init>
-		p	1			p_1
+		p	1			level
 	m	(III)V	m_62776514		queryUpdateAround
 		p	1			x
 		p	2			y

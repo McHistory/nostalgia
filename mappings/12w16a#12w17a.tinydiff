@@ -29,9 +29,9 @@ c	net/minecraft/unmapped/C_04787565
 	m	(Ljava/lang/String;)V	<init>	<init>	
 		p	1		userName	
 	m	(Ljava/lang/String;Ljava/lang/String;I)V	<init>	<init>	
-		p	1		p_1	
-		p	2		p_2	
-		p	3		p_3	
+		p	1		userName	
+		p	2		ip	
+		p	3		port	
 	m	(ILjava/lang/String;)V	<init>		<init>
 		p	1			p_1
 		p	2			p_2
@@ -82,8 +82,8 @@ c	net/minecraft/unmapped/C_23014920
 	m	(Ljava/lang/String;)Ljava/lang/String;	m_39552320	m_39552320	
 		p	0		p_0	
 	m	()V	<clinit>	<clinit>	
-	m	(Ljava/lang/String;)Ljava/lang/String;	m_64936006		m_64936006
-		p	1			p_1
+	m	(Ljava/lang/String;)Ljava/lang/String;	m_64936006		eraseTrailingNewLines
+		p	1			str
 c	net/minecraft/unmapped/C_34225397
 	f	[Ljava/lang/String;	f_10098046		SAPLING_NAMES
 	m	()V	<clinit>		<clinit>
@@ -161,19 +161,19 @@ c	net/minecraft/unmapped/C_47185453
 		p	2			p_2
 	m	()Z	m_64186238		m_64186238
 c	net/minecraft/unmapped/C_47884049
-	f	Lnet/minecraft/unmapped/C_60248056;	f_29163543		f_29163543
-	f	Lnet/minecraft/unmapped/C_60248056;	f_93506845		f_93506845
+	f	Lnet/minecraft/unmapped/C_60248056;	f_29163543		halfTile
+	f	Lnet/minecraft/unmapped/C_60248056;	f_93506845		fullTile
 	m	(Lnet/minecraft/unmapped/C_88708284;Lnet/minecraft/unmapped/C_40996800;Lnet/minecraft/unmapped/C_64041439;IIII)Z	m_49443889
 		p	0		instance	
-		p	7			p_7
+		p	7			face
 	m	(IZ)V	<init>	<init>	
 		p	1		p_1	
 		p	2		p_2	
 	m	(ILnet/minecraft/unmapped/C_60248056;Lnet/minecraft/unmapped/C_60248056;Z)V	<init>		<init>
-		p	1			p_1
-		p	2			p_2
-		p	3			p_3
-		p	4			p_4
+		p	1			id
+		p	2			halfTile
+		p	3			fullTile
+		p	4			full
 c	net/minecraft/unmapped/C_47909326
 	f	Ljava/lang/String;	f_50178374	userName	
 	m	(Ljava/lang/String;I)V	<init>	<init>	
@@ -239,11 +239,11 @@ c	net/minecraft/unmapped/C_58873528$15575233
 	m	(Lnet/minecraft/unmapped/C_58873528;)V	<init>		<init>
 		p	1			p_1
 c	net/minecraft/unmapped/C_63704535
-	m	(Ljava/net/URI;)V	m_97683518		m_97683518
-		p	1			p_1
+	m	(Ljava/net/URI;)V	m_97683518		openUri
+		p	1			uri
 c	net/minecraft/unmapped/C_64041439
-	m	(Lnet/minecraft/unmapped/C_82690114;)Ljava/util/List;	m_85066240		m_85066240
-		p	1			p_1
+	m	(Lnet/minecraft/unmapped/C_82690114;)Ljava/util/List;	m_85066240		getTileCubes
+		p	1			box
 c	net/minecraft/unmapped/C_69324029
 	m	(Lnet/minecraft/unmapped/C_88708284;)Ljava/lang/String;	m_81802680		m_81802680
 		p	1			p_1
@@ -254,19 +254,19 @@ c	net/minecraft/unmapped/C_71940803
 		p	3			p_3
 		p	4			p_4
 c	net/minecraft/unmapped/C_76792751
-	f	[Ljava/lang/String;	f_39892127		f_39892127
-	f	I	f_29432737		f_29432737
-	f	Z	f_35975266		f_35975266
-	f	Z	f_71927390		f_71927390
-	f	Z	f_10761681		f_10761681
-	f	F	f_86306521		f_86306521
-	f	Lnet/minecraft/unmapped/C_23708450;	f_38000340		f_38000340
+	f	[Ljava/lang/String;	f_39892127		CHAT_VISIBILITIES
+	f	I	f_29432737		chatVisibility
+	f	Z	f_35975266		chatColors
+	f	Z	f_71927390		chatLinks
+	f	Z	f_10761681		chatLinksPrompt
+	f	F	f_86306521		chatOpacity
+	f	Lnet/minecraft/unmapped/C_23708450;	f_38000340		keyCommand
 c	net/minecraft/unmapped/C_76792751$C_92207510
-	f	Lnet/minecraft/unmapped/C_76792751$C_92207510;	f_09661583		f_09661583
-	f	Lnet/minecraft/unmapped/C_76792751$C_92207510;	f_29585769		f_29585769
-	f	Lnet/minecraft/unmapped/C_76792751$C_92207510;	f_83900333		f_83900333
-	f	Lnet/minecraft/unmapped/C_76792751$C_92207510;	f_41694255		f_41694255
-	f	Lnet/minecraft/unmapped/C_76792751$C_92207510;	f_58437164		f_58437164
+	f	Lnet/minecraft/unmapped/C_76792751$C_92207510;	f_09661583		CHAT_VISIBILITY
+	f	Lnet/minecraft/unmapped/C_76792751$C_92207510;	f_29585769		CHAT_COLOR
+	f	Lnet/minecraft/unmapped/C_76792751$C_92207510;	f_83900333		CHAT_LINKS
+	f	Lnet/minecraft/unmapped/C_76792751$C_92207510;	f_41694255		CHAT_OPACITY
+	f	Lnet/minecraft/unmapped/C_76792751$C_92207510;	f_58437164		CHAT_LINKS_PROMPT
 c	net/minecraft/unmapped/C_79370641
 	m	(I)Lnet/minecraft/unmapped/C_97075175;	m_53729040		remove
 		p	1			index
@@ -299,35 +299,35 @@ c	net/minecraft/unmapped/C_88708284
 		p	2			tag
 c	net/minecraft/unmapped/C_97866173
 	f	Ljava/util/List;	f_32673274	guiMessages	
-	f	Ljava/util/List;	f_55323685	f_55323685	
+	f	Ljava/util/List;	f_55323685	recentChat	
 	f	I	f_03437555	chatScrollbarPos	
 	f	Z	f_40192599	newMessageSinceScroll	
-	f	Lnet/minecraft/unmapped/C_51094326;	f_31347527		f_31347527
+	f	Lnet/minecraft/unmapped/C_51094326;	f_31347527		chat
 	m	()V	m_57675430	clearMessages	
 	m	(Ljava/lang/String;)V	m_81906308	addMessage	
 		p	1		msg	
 	m	(Ljava/lang/String;)V	m_87147275	displayClientMessage	
 		p	1		messageId	
-	m	(Lnet/minecraft/unmapped/C_23014920;)V	m_78089348	m_78089348	
-		p	1		p_1	
+	m	(Lnet/minecraft/unmapped/C_23014920;)V	m_78089348	renderChat	
+		p	1		font	
 	m	()Ljava/util/List;	m_00681596	getRecentChat	
 	m	()V	m_48231107	resetChatScroll	
 	m	(I)V	m_30039279	scrollChat	
-		p	1		p_1	
+		p	1		dir	
 	m	(II)Lnet/minecraft/unmapped/C_47243611;	m_51796019	getClickedLinkAt	
-		p	1		p_1	
-		p	2		p_2	
+		p	1		xm	
+		p	2		ym	
 	m	()Z	m_10028424	isChatOpen	
-	m	()Lnet/minecraft/unmapped/C_51094326;	m_20387035		m_20387035
-	m	()I	m_76131799		m_76131799
+	m	()Lnet/minecraft/unmapped/C_51094326;	m_20387035		getChat
+	m	()I	m_76131799		getGuiTicks
 c	net/minecraft/unmapped/C_98888256
-	f	Lnet/minecraft/unmapped/C_98888256;	f_92059019		f_92059019
-	f	Lnet/minecraft/unmapped/C_98888256;	f_81877102		f_81877102
+	f	Lnet/minecraft/unmapped/C_98888256;	f_92059019		writingBook
+	f	Lnet/minecraft/unmapped/C_98888256;	f_81877102		writtenBook
 c	net/minecraft/unmapped/C_99660737
 	m	(Lnet/minecraft/unmapped/C_96959155;)V	m_37475711		m_37475711
 		p	1			p_1
 c	net/minecraft/unmapped/C_06007608
-	m	()Z	m_63667186		m_63667186
+	m	()Z	m_63667186		getAllowCommands
 c	net/minecraft/unmapped/C_10672040
 	m	()Z	m_16166125		m_16166125
 	m	(I)Lnet/minecraft/unmapped/C_88708284;	m_68572787		m_68572787
@@ -456,7 +456,7 @@ c	net/minecraft/unmapped/C_97141733
 c	net/minecraft/unmapped/C_98917863
 	m	(Lnet/minecraft/unmapped/C_23078083;)Ljava/lang/String;	m_81771772		m_81771772
 		p	1			p_1
-c	net/minecraft/unmapped/C_05466191		net/minecraft/unmapped/C_05466191
+c	net/minecraft/unmapped/C_05466191		net/minecraft/world/item/WrittenBookItem
 	m	(I)V	<init>		<init>
 		p	1			p_1
 	m	(Lnet/minecraft/unmapped/C_88708284;)Ljava/lang/String;	m_73730785		m_73730785
@@ -464,8 +464,8 @@ c	net/minecraft/unmapped/C_05466191		net/minecraft/unmapped/C_05466191
 	m	(Lnet/minecraft/unmapped/C_88708284;Ljava/util/List;)V	m_82749793		m_82749793
 		p	1			p_1
 		p	2			p_2
-	m	(Lnet/minecraft/unmapped/C_74087615;)Z	m_30492096		m_30492096
-		p	0			p_0
+	m	(Lnet/minecraft/unmapped/C_74087615;)Z	m_30492096		makeSureTagIsValid
+		p	0			bookTag
 	m	(Lnet/minecraft/unmapped/C_88708284;Lnet/minecraft/unmapped/C_64041439;Lnet/minecraft/unmapped/C_40996800;)Lnet/minecraft/unmapped/C_88708284;	m_94551825		m_94551825
 		p	1			p_1
 		p	2			p_2
@@ -503,7 +503,7 @@ c	net/minecraft/unmapped/C_37022642		net/minecraft/unmapped/C_37022642
 	m	(Ljava/security/PrivateKey;)Ljavax/crypto/SecretKey;	m_79867170		m_79867170
 		p	1			p_1
 	m	()Ljavax/crypto/SecretKey;	m_70598261		m_70598261
-c	net/minecraft/unmapped/C_42076295		net/minecraft/unmapped/C_42076295
+c	net/minecraft/unmapped/C_42076295		net/minecraft/world/item/WritingBookItem
 	m	(I)V	<init>		<init>
 		p	1			p_1
 	m	(Lnet/minecraft/unmapped/C_88708284;Lnet/minecraft/unmapped/C_64041439;Lnet/minecraft/unmapped/C_40996800;)Lnet/minecraft/unmapped/C_88708284;	m_94551825		m_94551825
@@ -511,8 +511,8 @@ c	net/minecraft/unmapped/C_42076295		net/minecraft/unmapped/C_42076295
 		p	2			p_2
 		p	3			p_3
 	m	()Z	m_72719397		m_72719397
-	m	(Lnet/minecraft/unmapped/C_74087615;)Z	m_31967923		m_31967923
-		p	0			p_0
+	m	(Lnet/minecraft/unmapped/C_74087615;)Z	m_31967923		makeSureTagIsValid
+		p	0			bookTag
 c	net/minecraft/unmapped/C_43314399		net/minecraft/unmapped/C_43314399
 	f	[Lnet/minecraft/unmapped/C_76792751$C_92207510;	f_24609665		f_24609665
 	f	Lnet/minecraft/unmapped/C_85740840;	f_10629856		f_10629856
@@ -549,36 +549,36 @@ c	net/minecraft/unmapped/C_47548277		net/minecraft/unmapped/C_47548277
 	m	()I	m_85604015		m_85604015
 	m	()Ljava/lang/String;	m_72040297		m_72040297
 	m	()Ljava/security/PublicKey;	m_66181370		m_66181370
-c	net/minecraft/unmapped/C_51094326		net/minecraft/unmapped/C_51094326
-	f	Lnet/minecraft/client/Minecraft;	f_38089671		f_38089671
-	f	Ljava/util/List;	f_78710720		f_78710720
-	f	Ljava/util/List;	f_59243976		f_59243976
-	f	I	f_01826520		f_01826520
-	f	Z	f_37008119		f_37008119
+c	net/minecraft/unmapped/C_51094326		net/minecraft/client/gui/components/ChatComponent
+	f	Lnet/minecraft/client/Minecraft;	f_38089671		minecraft
+	f	Ljava/util/List;	f_78710720		recentChat
+	f	Ljava/util/List;	f_59243976		trimmedMessages
+	f	I	f_01826520		chatScrollbarPos
+	f	Z	f_37008119		newMessageSinceScroll
 	m	(Lnet/minecraft/client/Minecraft;)V	<init>		<init>
-		p	1			p_1
-	m	(I)V	m_16106529		m_16106529
-		p	1			p_1
-	m	()V	m_41669221		m_41669221
-	m	(Ljava/lang/String;)V	m_01836522		m_01836522
-		p	1			p_1
-	m	(Ljava/lang/String;I)V	m_21304075		m_21304075
-		p	1			p_1
-		p	2			p_2
-	m	()Ljava/util/List;	m_89936002		m_89936002
-	m	(Ljava/lang/String;)V	m_23422763		m_23422763
-		p	1			p_1
-	m	()V	m_72776213		m_72776213
-	m	(I)V	m_43105399		m_43105399
-		p	1			p_1
-	m	(II)Lnet/minecraft/unmapped/C_47243611;	m_84042449		m_84042449
-		p	1			p_1
-		p	2			p_2
-	m	(Ljava/lang/String;)V	m_62375094		m_62375094
-		p	1			p_1
-	m	()Z	m_96530659		m_96530659
-	m	(I)V	m_82969905		m_82969905
-		p	1			p_1
+		p	1			minecraft
+	m	(I)V	m_16106529		render
+		p	1			ticks
+	m	()V	m_41669221		clearMessages
+	m	(Ljava/lang/String;)V	m_01836522		addMessage
+		p	1			message
+	m	(Ljava/lang/String;I)V	m_21304075		addMessage
+		p	1			message
+		p	2			id
+	m	()Ljava/util/List;	m_89936002		getRecentChat
+	m	(Ljava/lang/String;)V	m_23422763		addRecentChat
+		p	1			message
+	m	()V	m_72776213		resetChatScroll
+	m	(I)V	m_43105399		scrollChat
+		p	1			dir
+	m	(II)Lnet/minecraft/unmapped/C_47243611;	m_84042449		getClickedLinkAt
+		p	1			xm
+		p	2			ym
+	m	(Ljava/lang/String;)V	m_62375094		addTranslatedMessage
+		p	1			message
+	m	()Z	m_96530659		isChatFocused
+	m	(I)V	m_82969905		removeById
+		p	1			id
 c	net/minecraft/unmapped/C_52942202		net/minecraft/unmapped/C_52942202
 	m	()V	<init>		<init>
 	m	(Lnet/minecraft/unmapped/C_23078083;)Ljava/util/List;	m_11157707		m_11157707

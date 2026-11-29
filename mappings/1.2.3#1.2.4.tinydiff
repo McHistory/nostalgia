@@ -43,40 +43,40 @@ c	net/minecraft/unmapped/C_16178213
 	m	(Ljava/lang/String;)V	m_27672042		insertText
 		p	1			input
 	m	(I)V	m_76500029		deleteWords
-		p	1			p_1
+		p	1			dir
 	m	(I)V	m_44562688		deleteChars
-		p	1			p_1
+		p	1			dir
 	m	(I)I	m_31991625		getWordPosition
-		p	1			p_1
+		p	1			dir
 	m	(II)I	m_48240401		getWordPosition
-		p	1			p_1
-		p	2			p_2
+		p	1			dir
+		p	2			from
 	m	(I)V	m_04468883		moveCursor
-		p	1			p_1
+		p	1			dir
 	m	(I)V	m_52969659		moveCursorTo
-		p	1			p_1
+		p	1			dir
 	m	()V	m_65764549		moveCursorToStart
 	m	()V	m_20525393		moveCursorToEnd
 	m	(CI)Z	m_47314154		charTyped
-		p	1			p_1
-		p	2			p_2
+		p	1			ch
+		p	2			eventKey
 	m	(IIII)V	m_12129503		renderHighlight
-		p	1			p_1
-		p	2			p_2
-		p	3			p_3
-		p	4			p_4
+		p	1			x0
+		p	2			y0
+		p	3			x1
+		p	4			y1
 	m	()I	m_51924759		getMaxLength
 	m	()I	m_54957687		getCursorPosition
 	m	()Z	m_77000577		isBordered
 	m	(Z)V	m_10610678		setBordered
-		p	1			p_1
+		p	1			bordred
 	m	()Z	m_88884748		isEditable
 	m	()I	m_41953874		getHighlightPos
 	m	()I	m_91553814		getInnerWidth
 	m	(I)V	m_58527884		setHighlightPos
-		p	1			p_1
+		p	1			pos
 	m	(Z)V	m_43135179		setCanLoseFocus
-		p	1			p_1
+		p	1			canLoseFocus
 c	net/minecraft/unmapped/C_22460678
 	m	(Z)V	m_90098553		setEditable
 		p	1			isEditable
@@ -87,10 +87,10 @@ c	net/minecraft/unmapped/C_22481487
 		p	3			p_3
 		p	4			p_4
 c	net/minecraft/unmapped/C_23014920
-	f	F	f_39818106		f_39818106
-	f	F	f_15886489		f_15886489
-	f	F	f_85293190		f_85293190
-	f	F	f_05426864		f_05426864
+	f	F	f_39818106		red
+	f	F	f_15886489		green
+	f	F	f_85293190		blue
+	f	F	f_05426864		alpha
 	m	(Ljava/lang/String;III)V	m_27673420	drawShadow	
 		p	1		str	
 		p	2		x	
@@ -109,56 +109,56 @@ c	net/minecraft/unmapped/C_23014920
 		p	4		w	
 		p	5		col	
 		p	6		darken	
-	m	(I)V	m_01059879	m_01059879	
+	m	(I)V	m_01059879	renderCharacter	
 		p	1		p_1	
-	m	(C)V	m_02598855	m_02598855	
+	m	(C)V	m_02598855	renderUnicodeCharacter	
 		p	1		p_1	
 	m	()V	<init>		<init>
-	m	(ICZ)F	m_46007260		m_46007260
-		p	1			p_1
-		p	2			p_2
-		p	3			p_3
-	m	(IZ)F	m_01059879		m_01059879
-		p	1			p_1
-		p	2			p_2
-	m	(CZ)F	m_02598855		m_02598855
-		p	1			p_1
-		p	2			p_2
+	m	(ICZ)F	m_46007260		renderCharacter
+		p	1			idx
+		p	2			c
+		p	3			reverse
+	m	(IZ)F	m_01059879		renderCharacter
+		p	1			c
+		p	2			dropShadow
+	m	(CZ)F	m_02598855		renderUnicodeCharacter
+		p	1			c
+		p	2			reverse
 	m	(Ljava/lang/String;III)I	m_27673420		drawShadow
-		p	1			p_1
-		p	2			p_2
-		p	3			p_3
-		p	4			p_4
+		p	1			str
+		p	2			x
+		p	3			y
+		p	4			color
 	m	(Ljava/lang/String;IIIZ)I	m_83960853		draw
-		p	1			p_1
-		p	2			p_2
-		p	3			p_3
-		p	4			p_4
-		p	5			p_5
-	m	(C)I	m_11668766		m_11668766
-		p	1			p_1
+		p	1			str
+		p	2			x
+		p	3			y
+		p	4			color
+		p	5			dropShadow
+	m	(C)I	m_11668766		charWidth
+		p	1			c
 	m	(Ljava/lang/String;I)Ljava/lang/String;	m_62332220		substrByWidth
-		p	1			p_1
-		p	2			p_2
-	m	(Ljava/lang/String;IZ)Ljava/lang/String;	m_46611978		m_46611978
-		p	1			p_1
-		p	2			p_2
-		p	3			p_3
-	m	(Ljava/lang/String;I)Ljava/util/List;	m_99776868		m_99776868
-		p	1			p_1
-		p	2			p_2
-	m	(Ljava/lang/String;I)Ljava/lang/String;	m_16349062		m_16349062
-		p	1			p_1
-		p	2			p_2
-	m	(Ljava/lang/String;I)I	m_66891183		m_66891183
-		p	1			p_1
-		p	2			p_2
-	m	(C)Z	m_63029114		m_63029114
-		p	0			p_0
-	m	(C)Z	m_96044727		m_96044727
-		p	0			p_0
-	m	(Ljava/lang/String;)Ljava/lang/String;	m_68052299		m_68052299
-		p	0			p_0
+		p	1			str
+		p	2			w
+	m	(Ljava/lang/String;IZ)Ljava/lang/String;	m_46611978		substrByWidth
+		p	1			str
+		p	2			w
+		p	3			reverse
+	m	(Ljava/lang/String;I)Ljava/util/List;	m_99776868		split
+		p	1			str
+		p	2			w
+	m	(Ljava/lang/String;I)Ljava/lang/String;	m_16349062		insertLineBreaks
+		p	1			str
+		p	2			w
+	m	(Ljava/lang/String;I)I	m_66891183		indexAtWidth
+		p	1			str
+		p	2			w
+	m	(C)Z	m_63029114		isColor
+		p	0			c
+	m	(C)Z	m_96044727		isFormat
+		p	0			c
+	m	(Ljava/lang/String;)Ljava/lang/String;	m_68052299		getLastColors
+		p	0			str
 c	net/minecraft/unmapped/C_28105876
 	m	()Lnet/minecraft/unmapped/C_28105876;	m_06327401		setSnowCovered
 c	net/minecraft/unmapped/C_28253310
@@ -166,7 +166,7 @@ c	net/minecraft/unmapped/C_28253310
 c	net/minecraft/unmapped/C_29058632
 	m	(IIIII)V	m_57734177
 		p	5		color	
-		p	0			p_0
+		p	0			x0
 c	net/minecraft/unmapped/C_30339133
 	m	(Lnet/minecraft/unmapped/C_64041439;IIII)V	m_90237669		placeBlock
 		p	1			level
@@ -186,12 +186,12 @@ c	net/minecraft/unmapped/C_40996800
 c	net/minecraft/unmapped/C_47884049
 	m	(Lnet/minecraft/unmapped/C_88708284;Lnet/minecraft/unmapped/C_40996800;Lnet/minecraft/unmapped/C_64041439;IIII)Z	m_49443889		tryConvertTargetTile
 		p	0			instance
-		p	1			player
-		p	2			level
-		p	3			x
-		p	4			y
-		p	5			z
-		p	6			face
+		p	1			instance
+		p	2			player
+		p	3			level
+		p	4			x
+		p	5			y
+		p	6			z
 c	net/minecraft/unmapped/C_49202226
 	m	()V	m_11118191		m_11118191
 c	net/minecraft/unmapped/C_57247398
@@ -221,7 +221,7 @@ c	net/minecraft/unmapped/C_63704535
 		p	2			p_2
 	m	()V	m_90567152		showSuggestions
 	m	(I)V	m_52645762		moveInHistory
-		p	1			p_1
+		p	1			dir
 c	net/minecraft/unmapped/C_63704535$75625193		75625193
 	f	Lnet/minecraft/unmapped/C_47243611;	f_88776954		f_88776954
 	f	Lnet/minecraft/unmapped/C_63704535;	f_34202043		f_34202043
@@ -282,18 +282,18 @@ c	net/minecraft/unmapped/C_95740812
 c	net/minecraft/unmapped/C_97075175
 	m	()I	hashCode		hashCode
 c	net/minecraft/unmapped/C_97866173
-	f	Ljava/util/List;	f_55323685		f_55323685
+	f	Ljava/util/List;	f_55323685		recentChat
 	f	I	f_03437555		chatScrollbarPos
 	f	Z	f_40192599		newMessageSinceScroll
-	m	(Lnet/minecraft/unmapped/C_23014920;)V	m_78089348		m_78089348
-		p	1			p_1
+	m	(Lnet/minecraft/unmapped/C_23014920;)V	m_78089348		renderChat
+		p	1			font
 	m	()Ljava/util/List;	m_00681596		getRecentChat
 	m	()V	m_48231107		resetChatScroll
 	m	(I)V	m_30039279		scrollChat
-		p	1			p_1
+		p	1			dir
 	m	(II)Lnet/minecraft/unmapped/C_47243611;	m_51796019		getClickedLinkAt
-		p	1			p_1
-		p	2			p_2
+		p	1			xm
+		p	2			ym
 	m	()Z	m_10028424		isChatOpen
 c	net/minecraft/unmapped/C_97929192
 	m	()V	m_11118191		m_11118191
@@ -325,21 +325,21 @@ c	net/minecraft/unmapped/C_56226565
 c	net/minecraft/unmapped/C_67412986
 	m	()I	hashCode		hashCode
 c	net/minecraft/unmapped/C_47243611		net/minecraft/client/gui/ChatLink
-	f	Ljava/util/regex/Pattern;	f_40490902		f_40490902
+	f	Ljava/util/regex/Pattern;	f_40490902		VALID_URL
 	f	Lnet/minecraft/unmapped/C_23014920;	f_27102130		font
 	f	Lnet/minecraft/unmapped/C_46155730;	f_88996276		message
-	f	I	f_70975674		f_70975674
-	f	I	f_74305595		f_74305595
-	f	Ljava/lang/String;	f_29230816		f_29230816
+	f	I	f_70975674		x
+	f	I	f_74305595		y
+	f	Ljava/lang/String;	f_29230816		rawMessage
 	f	Ljava/lang/String;	f_48304509		link
 	m	(Lnet/minecraft/unmapped/C_23014920;Lnet/minecraft/unmapped/C_46155730;II)V	<init>		<init>
-		p	1			p_1
-		p	2			p_2
-		p	3			p_3
-		p	4			p_4
+		p	1			font
+		p	2			message
+		p	3			x
+		p	4			y
 	m	()Ljava/lang/String;	m_07633161		getLink
-	m	()Ljava/net/URI;	m_28932335		m_28932335
-	m	()Ljava/lang/String;	m_56659737		m_56659737
+	m	()Ljava/net/URI;	m_28932335		createURI
+	m	()Ljava/lang/String;	m_56659737		makeLink
 	m	()V	<clinit>		<clinit>
 c	net/minecraft/unmapped/C_51593360		net/minecraft/client/gui/ConfirmLinkScreen
 	f	Ljava/lang/String;	f_64816456		warning

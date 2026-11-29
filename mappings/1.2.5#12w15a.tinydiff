@@ -282,7 +282,7 @@ c	net/minecraft/unmapped/C_49202226
 	m	()V	m_41544513	onRespawn	
 	m	(Lnet/minecraft/unmapped/C_88708284;)V	m_01486244	m_01486244	
 		p	1		p_1	
-	m	()Lnet/minecraft/unmapped/C_70668269;	m_46190900		m_46190900
+	m	()Lnet/minecraft/unmapped/C_70668269;	m_46190900		getLevel
 c	net/minecraft/unmapped/C_49712220
 	m	(Lnet/minecraft/unmapped/C_64466043;F)V	m_11810770	scale	
 		p	1		p_1	
@@ -338,8 +338,8 @@ c	net/minecraft/unmapped/C_62568306
 	m	()V	m_11642923	m_11642923	
 c	net/minecraft/unmapped/C_64041439
 	m	()V	m_51415363	clearLoadedPlayerData	
-	m	(Lnet/minecraft/unmapped/C_95807626;)Lnet/minecraft/unmapped/C_95807626;	m_47977656		m_47977656
-		p	1			p_1
+	m	(Lnet/minecraft/unmapped/C_95807626;)Lnet/minecraft/unmapped/C_95807626;	m_47977656		fillReportDetails
+		p	1			report
 c	net/minecraft/unmapped/C_64041439$25258353		25258353
 	f	Lnet/minecraft/unmapped/C_64041439;	f_24978310		f_24978310
 	m	(Lnet/minecraft/unmapped/C_64041439;)V	<init>		<init>
@@ -434,26 +434,26 @@ c	net/minecraft/unmapped/C_74530968
 	m	(Lnet/minecraft/client/Minecraft;)V	m_87664186	bindTexture	
 		p	1		minecraft	
 	m	(Lnet/minecraft/unmapped/C_82920792;)V	m_24818446		unload
-		p	1			p_1
+		p	1			textures
 	m	(Lnet/minecraft/unmapped/C_82920792;)V	m_87664186		bindTexture
-		p	1			p_1
-	m	()Ljava/lang/String;	m_20487777		m_20487777
-	m	()Ljava/lang/String;	m_99211823		m_99211823
-	m	()Ljava/lang/String;	m_46970122		m_46970122
-	m	()Ljava/lang/String;	m_22029174		m_22029174
+		p	1			textures
+	m	()Ljava/lang/String;	m_20487777		getId
+	m	()Ljava/lang/String;	m_99211823		getName
+	m	()Ljava/lang/String;	m_46970122		getDesc1
+	m	()Ljava/lang/String;	m_22029174		getDesc2
 c	net/minecraft/unmapped/C_75648698
 	m	(Lnet/minecraft/unmapped/C_64041439;Lnet/minecraft/unmapped/C_88708284;Ljava/util/Random;IIIIIDDD)Z	m_93166768		dispense
-		p	0			p_0
-		p	1			p_1
-		p	2			p_2
-		p	3			p_3
-		p	4			p_4
-		p	5			p_5
-		p	6			p_6
-		p	7			p_7
-		p	8			p_8
-		p	10			p_10
-		p	12			p_12
+		p	0			level
+		p	1			item
+		p	2			random
+		p	3			x
+		p	4			y
+		p	5			z
+		p	6			xa
+		p	7			za
+		p	8			xd
+		p	10			yd
+		p	12			zd
 c	net/minecraft/unmapped/C_75957563
 	m	(Lnet/minecraft/unmapped/C_64041439;III)I	m_43056668		m_43056668
 		p	1			p_1
@@ -476,12 +476,12 @@ c	net/minecraft/unmapped/C_81592558
 		p	5		box	
 		p	6		boxes	
 	m	(Lnet/minecraft/unmapped/C_64041439;IIILnet/minecraft/unmapped/C_82690114;Ljava/util/List;)V	m_64404227		addAABBs
-		p	1			p_1
-		p	2			p_2
-		p	3			p_3
-		p	4			p_4
-		p	5			p_5
-		p	6			p_6
+		p	1			level
+		p	2			x
+		p	3			y
+		p	4			z
+		p	5			box
+		p	6			boxes
 	m	(Lnet/minecraft/unmapped/C_64041439;III)I	m_43056668		cloneTileId
 		p	1			level
 		p	2			x
@@ -575,15 +575,15 @@ c	net/minecraft/unmapped/C_92964787
 		p	1		baseFolder	
 		p	2		dest	
 	m	(Ljava/io/File;Ljava/lang/Iterable;Lnet/minecraft/unmapped/C_28112798;IILnet/minecraft/unmapped/C_71803183;)V	m_12434943		convertRegions
-		p	1			p_1
-		p	2			p_2
-		p	3			p_3
-		p	4			p_4
-		p	5			p_5
-		p	6			p_6
+		p	1			baseFolder
+		p	2			chunkFiles
+		p	3			biomeSource
+		p	4			currentCount
+		p	5			totalCount
+		p	6			progress
 	m	(Ljava/io/File;Ljava/util/Collection;)V	m_64005536		addRegions
-		p	1			p_1
-		p	2			p_2
+		p	1			baseFolder
+		p	2			dest
 c	net/minecraft/unmapped/C_93318205
 	m	()V	m_92838355	m_92838355	
 c	net/minecraft/unmapped/C_93497269
@@ -711,7 +711,7 @@ c	net/minecraft/unmapped/C_90958282
 	m	(Ljava/util/ArrayList;)I	m_45898023	updatePieceWeight	
 		p	0		currentPieces	
 	m	(Ljava/util/List;)I	m_45898023		updatePieceWeight
-		p	0			p_0
+		p	0			currentPieces
 c	net/minecraft/unmapped/C_90958282$C_04089062
 	m	(Lnet/minecraft/unmapped/C_91792368;Ljava/util/List;Ljava/util/Random;)V	m_56844874	m_56844874	
 		p	1		p_1	
@@ -995,25 +995,25 @@ c	net/minecraft/unmapped/C_50604430
 c	net/minecraft/unmapped/C_56057114
 	m	()V	m_68459163	onLoad	
 	m	()I	m_06451376	getBlockCount	
-c	net/minecraft/unmapped/C_64880518		net/minecraft/unmapped/C_64880518
-	f	Ljava/lang/String;	f_19349031		f_19349031
-	f	Ljava/lang/String;	f_82240300		f_82240300
-	f	Ljava/io/File;	f_31848434		f_31848434
-	f	Ljava/lang/String;	f_75185612		f_75185612
-	f	Ljava/lang/String;	f_92156192		f_92156192
-	f	Ljava/awt/image/BufferedImage;	f_82963818		f_82963818
-	f	I	f_61911551		f_61911551
+c	net/minecraft/unmapped/C_64880518		net/minecraft/client/skins/AbstractTexturePack
+	f	Ljava/lang/String;	f_19349031		id
+	f	Ljava/lang/String;	f_82240300		name
+	f	Ljava/io/File;	f_31848434		file
+	f	Ljava/lang/String;	f_75185612		desc1
+	f	Ljava/lang/String;	f_92156192		desc2
+	f	Ljava/awt/image/BufferedImage;	f_82963818		iconImage
+	f	I	f_61911551		textureId
 	m	(Ljava/lang/String;Ljava/lang/String;)V	<init>		<init>
-		p	1			p_1
-		p	2			p_2
+		p	1			id
+		p	2			name
 	m	(Ljava/lang/String;Ljava/io/File;Ljava/lang/String;)V	<init>		<init>
-		p	1			p_1
-		p	2			p_2
-		p	3			p_3
-	m	(Ljava/lang/String;)Ljava/lang/String;	m_01104351		m_01104351
-		p	0			p_0
-	m	()V	m_48707358		m_48707358
-	m	()V	m_85811081		m_85811081
+		p	1			id
+		p	2			file
+		p	3			name
+	m	(Ljava/lang/String;)Ljava/lang/String;	m_01104351		trim
+		p	0			line
+	m	()V	m_48707358		loadIcon
+	m	()V	m_85811081		loadDescription
 	m	(Lnet/minecraft/unmapped/C_82920792;)V	m_24818446		m_24818446
 		p	1			p_1
 	m	(Lnet/minecraft/unmapped/C_82920792;)V	m_87664186		m_87664186
