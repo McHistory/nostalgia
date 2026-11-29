@@ -531,7 +531,7 @@ c	net/minecraft/unmapped/C_02333628	net/minecraft/world/level/tile/RailTile
 		p	3		y
 		p	4		z
 		p	5		data
-			c	the rail shape meta data
+			c	the rail shape data
 		p	6		hasSignal
 		p	7		power
 	m	(Lnet/minecraft/unmapped/C_64041439;IIIZII)Z	m_23834307	isSameRailWithPower
@@ -2767,7 +2767,7 @@ c	net/minecraft/unmapped/C_14917579	net/minecraft/world/level/chunk/LevelChunk
 		p	2		y
 		p	3		z
 		p	4		id
-		p	5		meta
+		p	5		data
 	m	(IIII)Z	m_94848226	setTile
 		p	1		x
 		p	2		y
@@ -2781,7 +2781,7 @@ c	net/minecraft/unmapped/C_14917579	net/minecraft/world/level/chunk/LevelChunk
 		p	1		x
 		p	2		y
 		p	3		z
-		p	4		meta
+		p	4		data
 	m	(Lnet/minecraft/unmapped/C_92766678;III)I	m_47480762	getBrightness
 		p	1		layer
 		p	2		x
@@ -3142,7 +3142,7 @@ c	net/minecraft/unmapped/C_17388568	net/minecraft/world/level/tile/DetectorRailT
 		p	2		x
 		p	3		y
 		p	4		z
-		p	5		meta
+		p	5		currentData
 c	net/minecraft/unmapped/C_17555991	net/minecraft/network/packet/MapItemDataPacket
 	f	S	f_64513831	item
 	f	S	f_55315238	mapId
@@ -4177,7 +4177,7 @@ c	net/minecraft/unmapped/C_23969718	net/minecraft/world/level/tile/DoorTile
 		p	5		p_5
 		p	6		p_6
 	m	(I)I	m_74750517	getDir
-		p	1		meta
+		p	1		data
 	m	(Lnet/minecraft/unmapped/C_64041439;III)Z	m_29306917	m_29306917
 		p	1		p_1
 		p	2		p_2
@@ -4853,10 +4853,10 @@ c	net/minecraft/unmapped/C_29058632	net/minecraft/client/gui/GuiComponent
 		p	3		y1
 		p	4		color
 	m	(IIIII)V	m_57734177	fill
-		p	1		y0
-		p	2		x1
-		p	3		y1
-		p	4		color
+		p	1		x0
+		p	2		y0
+		p	3		x1
+		p	4		y1
 		p	5		color
 	m	(IIIIII)V	m_58083806	fillGradient
 		p	1		x0
@@ -5734,7 +5734,7 @@ c	net/minecraft/unmapped/C_34399650$C_88323698	net/minecraft/client/multiplayer/
 		p	4		z
 		p	5		tile
 		p	6		data
-c	net/minecraft/unmapped/C_34413895	net/minecraft/world/level/tile/piston/MovingPistonTile
+c	net/minecraft/unmapped/C_34413895	net/minecraft/world/level/tile/piston/PistonMovingPiece
 	m	(I)V	<init>	<init>
 		p	1		id
 	m	()Lnet/minecraft/unmapped/C_40735137;	m_22794655	m_22794655
@@ -5784,10 +5784,10 @@ c	net/minecraft/unmapped/C_34413895	net/minecraft/world/level/tile/piston/Moving
 		p	3		p_3
 		p	4		p_4
 		p	5		p_5
-	m	(IIIZZ)Lnet/minecraft/unmapped/C_40735137;	m_29205336	newMovingTileEntity
-		p	0		tile
-		p	1		meta
-		p	2		direction
+	m	(IIIZZ)Lnet/minecraft/unmapped/C_40735137;	m_29205336	newMovingPieceEntity
+		p	0		block
+		p	1		data
+		p	2		facing
 		p	3		extending
 		p	4		isSourcePiston
 	m	(Lnet/minecraft/unmapped/C_64041439;III)Lnet/minecraft/unmapped/C_82690114;	m_03092609	m_03092609
@@ -6196,12 +6196,12 @@ c	net/minecraft/unmapped/C_37817857	net/minecraft/client/renderer/entity/ItemSpr
 		p	6		p_6
 		p	8		p_8
 		p	9		p_9
-c	net/minecraft/unmapped/C_38288236	net/minecraft/world/level/levelgen/feature/GrassFeature
+c	net/minecraft/unmapped/C_38288236	net/minecraft/world/level/levelgen/feature/TallGrassFeature
 	f	I	f_04255560	tile
-	f	I	f_95275772	meta
+	f	I	f_95275772	type
 	m	(II)V	<init>	<init>
 		p	1		tile
-		p	2		meta
+		p	2		type
 	m	(Lnet/minecraft/unmapped/C_64041439;Ljava/util/Random;III)Z	m_85015587	m_85015587
 		p	1		p_1
 		p	2		p_2
@@ -6959,10 +6959,10 @@ c	net/minecraft/unmapped/C_42232651	net/minecraft/world/entity/Entity
 		p	1		event
 	m	()V	m_72822103	animateHurt
 	m	()V	m_60525865	prepareCustomTextures
-	m	(III)V	m_37260269	setItemSlot
+	m	(III)V	m_37260269	setEquippedSlot
 		p	1		slot
 		p	2		item
-		p	3		meta
+		p	3		auxValue
 	m	()Z	m_52552341	isOnFire
 	m	()Z	m_38054694	isRiding
 	m	()[Lnet/minecraft/unmapped/C_88708284;	m_37114138	getEquipmentSlots
@@ -10317,7 +10317,7 @@ c	net/minecraft/unmapped/C_64041439	net/minecraft/world/level/Level
 		p	2		y
 		p	3		z
 		p	4		tile
-		p	5		meta
+		p	5		data
 	m	(IIII)Z	m_09487374	setTileNoUpdate
 		p	1		x
 		p	2		y
@@ -10335,12 +10335,12 @@ c	net/minecraft/unmapped/C_64041439	net/minecraft/world/level/Level
 		p	1		x
 		p	2		y
 		p	3		z
-		p	4		meta
+		p	4		data
 	m	(IIII)Z	m_20740557	setDataNoUpdate
 		p	1		x
 		p	2		y
 		p	3		z
-		p	4		meta
+		p	4		data
 	m	(IIII)Z	m_41448427	setTile
 		p	1		x
 		p	2		y
@@ -10351,7 +10351,7 @@ c	net/minecraft/unmapped/C_64041439	net/minecraft/world/level/Level
 		p	2		y
 		p	3		z
 		p	4		id
-		p	5		meta
+		p	5		data
 	m	(III)V	m_29536745	sendTileUpdated
 		p	1		x
 		p	2		y
@@ -11052,8 +11052,8 @@ c	net/minecraft/unmapped/C_64694414	net/minecraft/world/level/tile/piston/Piston
 		p	3		p_3
 		p	4		p_4
 		p	5		p_5
-	m	(I)I	m_74069641	getDirection
-		p	0		meta
+	m	(I)I	m_74069641	getFacing
+		p	0		data
 c	net/minecraft/unmapped/C_64763561	net/minecraft/client/renderer/tileentity/SignRenderer
 	f	Lnet/minecraft/unmapped/C_51270454;	f_02752688	signModel
 	m	()V	<init>	<init>
@@ -13291,11 +13291,11 @@ c	net/minecraft/unmapped/C_75957563	net/minecraft/world/level/tile/BedTile
 		p	2		p_2
 	m	()V	m_45448197	setDefaultShape
 	m	(I)I	m_17019240	getBedOrientation
-		p	0		meta
+		p	0		data
 	m	(I)Z	m_61494458	isHeadPiece
-		p	0		meta
+		p	0		data
 	m	(I)Z	m_67127179	isBedOccupied
-		p	0		meta
+		p	0		data
 	m	(Lnet/minecraft/unmapped/C_64041439;IIIZ)V	m_44704760	setOccupied
 		p	0		level
 		p	1		x
@@ -14277,8 +14277,8 @@ c	net/minecraft/unmapped/C_81592558	net/minecraft/world/level/tile/Tile
 		p	4		z
 	m	()Z	m_57757663	isSolidRender
 	m	(IZ)Z	m_73649196	mayPick
-		p	1		meta
-		p	2		checkLiquid
+		p	1		data
+		p	2		liquid
 	m	()Z	m_31554219	mayPick
 	m	(Lnet/minecraft/unmapped/C_64041439;IIILjava/util/Random;)V	m_56075420	tick
 		p	1		level
@@ -14297,7 +14297,7 @@ c	net/minecraft/unmapped/C_81592558	net/minecraft/world/level/tile/Tile
 		p	2		x
 		p	3		y
 		p	4		z
-		p	5		meta
+		p	5		data
 	m	(Lnet/minecraft/unmapped/C_64041439;IIII)V	m_91032811	neighborChanged
 		p	1		level
 		p	2		x
@@ -14342,7 +14342,7 @@ c	net/minecraft/unmapped/C_81592558	net/minecraft/world/level/tile/Tile
 		p	4		z
 		p	5		item
 	m	(I)I	m_40479460	getSpawnResourcesAuxValue
-		p	1		meta
+		p	1		data
 	m	(Lnet/minecraft/unmapped/C_42232651;)F	m_54529911	getExplosionResistance
 		p	1		entity
 	m	(Lnet/minecraft/unmapped/C_64041439;IIILnet/minecraft/unmapped/C_94584382;Lnet/minecraft/unmapped/C_94584382;)Lnet/minecraft/unmapped/C_24654288;	m_18909995	clip
@@ -14445,7 +14445,7 @@ c	net/minecraft/unmapped/C_81592558	net/minecraft/world/level/tile/Tile
 		p	3		x
 		p	4		y
 		p	5		z
-		p	6		meta
+		p	6		data
 	m	(Lnet/minecraft/unmapped/C_64041439;III)Z	m_60665526	canPlace
 		p	1		level
 		p	2		x
@@ -17643,10 +17643,10 @@ c	net/minecraft/unmapped/C_97929192	net/minecraft/client/multiplayer/Multiplayer
 	m	(Lnet/minecraft/unmapped/C_62649600;I)V	m_09818795	updateStat
 		p	1		stat
 		p	2		increment
-c	net/minecraft/unmapped/C_98403025	net/minecraft/world/level/tile/piston/PistonMovingTileEntity
-	f	I	f_29587349	tileId
-	f	I	f_42819457	meta
-	f	I	f_40418465	direction
+c	net/minecraft/unmapped/C_98403025	net/minecraft/world/level/tile/piston/PistonPieceEntity
+	f	I	f_29587349	id
+	f	I	f_42819457	data
+	f	I	f_40418465	facing
 	f	Z	f_58494323	extending
 	f	Z	f_80425378	isSourcePiston
 	f	F	f_84722291	progress
@@ -17654,15 +17654,15 @@ c	net/minecraft/unmapped/C_98403025	net/minecraft/world/level/tile/piston/Piston
 	f	Ljava/util/List;	f_24139640	pushing
 	m	()V	<init>	<init>
 	m	(IIIZZ)V	<init>	<init>
-		p	1		tileId
-		p	2		meta
-		p	3		direction
+		p	1		id
+		p	2		data
+		p	3		facing
 		p	4		extending
 		p	5		isSourcePiston
-	m	()I	m_64733453	getTileId
+	m	()I	m_64733453	getId
 	m	()I	m_99453028	m_99453028
 	m	()Z	m_65081383	isExtending
-	m	()I	m_80949805	getDirection
+	m	()I	m_80949805	getFacing
 	m	()Z	m_64972001	isSourcePiston
 	m	(F)F	m_82390985	getProgress
 		p	1		a

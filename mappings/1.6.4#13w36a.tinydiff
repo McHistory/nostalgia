@@ -465,7 +465,7 @@ c	net/minecraft/unmapped/C_14917579
 		p	2		y	
 		p	3		z	
 		p	4		id	
-		p	5		meta	
+		p	5		data	
 	m	()V	m_94201799	m_94201799	
 	m	()V	m_32497923	m_32497923	
 	m	(Lnet/minecraft/unmapped/C_64041439;[B[BII)V	<init>		<init>
@@ -1376,10 +1376,10 @@ c	net/minecraft/unmapped/C_34413895
 		p	3		p_3	
 		p	4		p_4	
 		p	5		p_5	
-	m	(IIIZZ)Lnet/minecraft/unmapped/C_40735137;	m_29205336	newMovingTileEntity	
-		p	0		tile	
-		p	1		meta	
-		p	2		direction	
+	m	(IIIZZ)Lnet/minecraft/unmapped/C_40735137;	m_29205336	newMovingPieceEntity	
+		p	0		block	
+		p	1		data	
+		p	2		facing	
 		p	3		extending	
 		p	4		isSourcePiston	
 	m	(Lnet/minecraft/unmapped/C_64041439;IIIIFI)Lnet/minecraft/unmapped/C_82690114;	m_39347751	moveByPositionAndProgress	
@@ -1429,7 +1429,7 @@ c	net/minecraft/unmapped/C_34413895
 		p	3			p_3
 		p	4			p_4
 		p	5			p_5
-	m	(Lnet/minecraft/unmapped/C_81592558;IIZZ)Lnet/minecraft/unmapped/C_40735137;	m_29205336		newMovingTileEntity
+	m	(Lnet/minecraft/unmapped/C_81592558;IIZZ)Lnet/minecraft/unmapped/C_40735137;	m_29205336		newMovingPieceEntity
 		p	0			p_0
 		p	1			p_1
 		p	2			p_2
@@ -1469,7 +1469,7 @@ c	net/minecraft/unmapped/C_38288236
 	f	Lnet/minecraft/unmapped/C_81592558;	f_04255560		tile
 	m	(II)V	<init>	<init>	
 		p	1		tile	
-		p	2		meta	
+		p	2		type	
 	m	(Lnet/minecraft/unmapped/C_81592558;I)V	<init>		<init>
 		p	1			p_1
 		p	2			p_2
@@ -4645,22 +4645,22 @@ c	net/minecraft/unmapped/C_97929192
 		p	5			p_5
 	m	()Lnet/minecraft/unmapped/C_00535600;	m_84886328		m_84886328
 c	net/minecraft/unmapped/C_98403025
-	f	I	f_29587349	tileId	
-	f	Lnet/minecraft/unmapped/C_81592558;	f_29587349		tileId
+	f	I	f_29587349	id	
+	f	Lnet/minecraft/unmapped/C_81592558;	f_29587349		id
 	m	(IIIZZ)V	<init>	<init>	
-		p	1		tileId	
-		p	2		meta	
-		p	3		direction	
+		p	1		id	
+		p	2		data	
+		p	3		facing	
 		p	4		extending	
 		p	5		isSourcePiston	
-	m	()I	m_64733453	getTileId	
+	m	()I	m_64733453	getId	
 	m	(Lnet/minecraft/unmapped/C_81592558;IIZZ)V	<init>		<init>
 		p	1			p_1
 		p	2			p_2
 		p	3			p_3
 		p	4			p_4
 		p	5			p_5
-	m	()Lnet/minecraft/unmapped/C_81592558;	m_64733453		getTileId
+	m	()Lnet/minecraft/unmapped/C_81592558;	m_64733453		getId
 c	net/minecraft/unmapped/C_98888256
 	f	[Lnet/minecraft/unmapped/C_98888256;	f_38445253	items	
 	f	Lnet/minecraft/unmapped/C_98888256;	f_80805461	shovel_iron	

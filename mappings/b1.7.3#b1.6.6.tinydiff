@@ -248,7 +248,7 @@ c	net/minecraft/unmapped/C_30642684	net/minecraft/client/renderer/tileentity/Pis
 		p	4		p_4	
 		p	6		p_6	
 		p	8		p_8	
-c	net/minecraft/unmapped/C_34413895	net/minecraft/world/level/tile/piston/MovingPistonTile	
+c	net/minecraft/unmapped/C_34413895	net/minecraft/world/level/tile/piston/PistonMovingPiece	
 	m	(I)V	<init>	<init>	
 		p	1		id	
 	m	()Lnet/minecraft/unmapped/C_40735137;	m_22794655	m_22794655	
@@ -298,10 +298,10 @@ c	net/minecraft/unmapped/C_34413895	net/minecraft/world/level/tile/piston/Moving
 		p	3		p_3	
 		p	4		p_4	
 		p	5		p_5	
-	m	(IIIZZ)Lnet/minecraft/unmapped/C_40735137;	m_29205336	newMovingTileEntity	
-		p	0		tile	
-		p	1		meta	
-		p	2		direction	
+	m	(IIIZZ)Lnet/minecraft/unmapped/C_40735137;	m_29205336	newMovingPieceEntity	
+		p	0		block	
+		p	1		data	
+		p	2		facing	
 		p	3		extending	
 		p	4		isSourcePiston	
 	m	(Lnet/minecraft/unmapped/C_64041439;III)Lnet/minecraft/unmapped/C_82690114;	m_03092609	m_03092609	
@@ -469,8 +469,8 @@ c	net/minecraft/unmapped/C_64694414	net/minecraft/world/level/tile/piston/Piston
 		p	3		p_3	
 		p	4		p_4	
 		p	5		p_5	
-	m	(I)I	m_74069641	getDirection	
-		p	0		meta	
+	m	(I)I	m_74069641	getFacing	
+		p	0		data	
 c	net/minecraft/unmapped/C_73390696
 	m	(Lnet/minecraft/unmapped/C_64041439;)V	m_34727906	setLevel	
 		p	1		level	
@@ -526,10 +526,10 @@ c	net/minecraft/unmapped/C_94218005
 		p	2		x	
 		p	3		y	
 		p	4		z	
-c	net/minecraft/unmapped/C_98403025	net/minecraft/world/level/tile/piston/PistonMovingTileEntity	
-	f	I	f_29587349	tileId	
-	f	I	f_42819457	meta	
-	f	I	f_40418465	direction	
+c	net/minecraft/unmapped/C_98403025	net/minecraft/world/level/tile/piston/PistonPieceEntity	
+	f	I	f_29587349	id	
+	f	I	f_42819457	data	
+	f	I	f_40418465	facing	
 	f	Z	f_58494323	extending	
 	f	Z	f_80425378	isSourcePiston	
 	f	F	f_84722291	progress	
@@ -537,15 +537,15 @@ c	net/minecraft/unmapped/C_98403025	net/minecraft/world/level/tile/piston/Piston
 	f	Ljava/util/List;	f_24139640	pushing	
 	m	()V	<init>	<init>	
 	m	(IIIZZ)V	<init>	<init>	
-		p	1		tileId	
-		p	2		meta	
-		p	3		direction	
+		p	1		id	
+		p	2		data	
+		p	3		facing	
 		p	4		extending	
 		p	5		isSourcePiston	
-	m	()I	m_64733453	getTileId	
+	m	()I	m_64733453	getId	
 	m	()I	m_99453028	m_99453028	
 	m	()Z	m_65081383	isExtending	
-	m	()I	m_80949805	getDirection	
+	m	()I	m_80949805	getFacing	
 	m	()Z	m_64972001	isSourcePiston	
 	m	(F)F	m_82390985	getProgress	
 		p	1		a	
